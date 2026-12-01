@@ -40,6 +40,7 @@ import EditSyllabusLead from '../admin/pages/syllabusLead/EditSyllabusLead'
 import CollegeTieUp from '../admin/pages/CollegeTieUp'
 import CampaignManagement from '../admin/pages/Campaign'
 import VSyllabusLead from '../admin/pages/syllabusLead/VSyllabusLead'
+import CollegeAmbassador from '../admin/pages/CollegeAmbassador'
 
 const AdminRoutes = (
   <Route path='/admin'>
@@ -97,6 +98,8 @@ const AdminRoutes = (
         <Route path='college-tie-ups' element={<CollegeTieUp/>}/>
 
         <Route path='campaigns' element={<CampaignManagement/>}/>
+
+        <Route path='ambassador' element={<CollegeAmbassador/>}/>
       </Route>
     </Route>
   </Route>

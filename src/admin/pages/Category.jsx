@@ -1,10 +1,8 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Search,
   Plus,
-  Pencil,
   Trash2,
   X,
   FolderOpen,
@@ -21,7 +19,6 @@ export default function Category() {
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState("");
@@ -29,8 +26,25 @@ export default function Category() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
+
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
+  const [image, setImage] = useState(null);
+  const [existingImage, setExistingImage] = useState("");
+  const [imagePreview, setImagePreview] = useState("");
+
+  // Preview selected image and release temporary URLs.
+  useEffect(() => {
+    if (!image) {
+      setImagePreview(existingImage);
+      return;
+    }
+
+    const url = URL.createObjectURL(image);
+    setImagePreview(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [image, existingImage]);
 
   // Load categories
   const loadCategories = async () => {
@@ -47,14 +61,14 @@ export default function Category() {
             id: category.id ?? category._id,
             name: category.name ?? "",
             description: category.description ?? "",
+            image: category.image ?? "",
           }))
         );
       } else {
         throw new Error("Invalid category response.");
       }
-    } catch (error) {
-      console.error("Category loading error:", error);
-      setError(error.message || "Failed to load categories.");
+    } catch (err) {
+      setError(err.message || "Failed to load categories.");
     } finally {
       setLoading(false);
     }
@@ -64,7 +78,7 @@ export default function Category() {
     loadCategories();
   }, []);
 
-  // Filter categories
+  // Search categories
   const filteredCategories = useMemo(() => {
     const term = search.trim().toLowerCase();
 
@@ -80,6 +94,10 @@ export default function Category() {
     setEditingId(null);
     setName("");
     setDescription("");
+    setImage(null);
+    setExistingImage("");
+    setImagePreview("");
+    setError("");
     setShowForm(true);
   };
 
@@ -103,9 +121,7 @@ export default function Category() {
         result;
 
       if (!item || typeof item !== "object") {
-        throw new Error(
-          "Category details were not returned by the server."
-        );
+        throw new Error("Category details were not returned.");
       }
 
       setEditingId(item.id ?? item._id ?? id);
@@ -114,6 +130,8 @@ export default function Category() {
         item.description ?? category.description ?? ""
       );
 
+      setImage(null);
+      setExistingImage(item.image ?? category.image ?? "");
       setShowForm(true);
     } catch (err) {
       setError(err.message || "Failed to load category details.");
@@ -126,26 +144,57 @@ export default function Category() {
     setEditingId(null);
     setName("");
     setDescription("");
+    setImage(null);
+    setExistingImage("");
+    setImagePreview("");
   };
 
-  // Submit form
+  // Select image
+  const handleImageChange = (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (
+      !allowedTypes.includes(file.type) ||
+      file.size > 5 * 1024 * 1024
+    ) {
+      setError("Choose a JPEG, PNG, or WebP image up to 5 MB.");
+      event.target.value = "";
+      return;
+    }
+
+    setError("");
+    setImage(file);
+  };
+
+  // Submit create/update
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     const trimmedName = name.trim();
     const trimmedDescription = description.trim();
 
-    if (!trimmedName) return;
+    if (!trimmedName) {
+      setError("Category name is required.");
+      return;
+    }
 
     const duplicate = categories.some(
       (category) =>
         String(category.id) !== String(editingId) &&
         category.name.trim().toLowerCase() ===
-          trimmedName.toLowerCase()
+        trimmedName.toLowerCase()
     );
 
     if (duplicate) {
-      window.alert("A category with this name already exists.");
+      setError("A category with this name already exists.");
       return;
     }
 
@@ -153,15 +202,19 @@ export default function Category() {
     setError("");
 
     try {
-      const payload = {
-        name: trimmedName,
-        description: trimmedDescription,
-      };
+      const formData = new FormData();
+
+      formData.append("name", trimmedName);
+      formData.append("description", trimmedDescription);
+
+      if (image) {
+        formData.append("image", image);
+      }
 
       if (editingId !== null) {
-        await categoryApi.update(editingId, payload);
+        await categoryApi.update(editingId, formData);
       } else {
-        await categoryApi.create(payload);
+        await categoryApi.create(formData);
       }
 
       closeForm();
@@ -175,11 +228,9 @@ export default function Category() {
 
   // Delete category
   const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this category?"
-    );
-
-    if (!confirmed) return;
+    if (!window.confirm("Are you sure you want to delete this category?")) {
+      return;
+    }
 
     setDeletingId(id);
     setError("");
@@ -194,27 +245,25 @@ export default function Category() {
     }
   };
 
-  // View category courses
+  // View category details
   const handleViewCourses = (category) => {
-    const categoryId = category.id ?? category._id;
+    const id = category.id ?? category._id;
 
-    if (!categoryId) {
+    if (!id) {
       setError("Category ID is missing.");
       return;
     }
 
-    navigate(
-      `/admin/category-details/${encodeURIComponent(categoryId)}`
-    );
+    navigate(`/admin/category-details/${encodeURIComponent(id)}`);
   };
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-slate-50 px-4 sm:px-6 lg:px-8">
 
-      {/* Fixed Page Header */}
+      {/* Page Header */}
       <div className="mb-5 flex shrink-0 flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
+          <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">
             Categories
           </h1>
 
@@ -234,27 +283,26 @@ export default function Category() {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex shrink-0 flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between"
+          className="mb-4 flex shrink-0 items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
         >
           <span>{error}</span>
 
           <button
             type="button"
-            onClick={loadCategories}
-            className="self-start font-semibold underline sm:self-auto"
+            onClick={() => setError("")}
+            aria-label="Dismiss error"
           >
-            Retry
+            <X size={18} />
           </button>
         </div>
       )}
 
-      {/* Main Category Container */}
+      {/* Main Container */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-        {/* Fixed Search and Actions */}
-        <div className="flex shrink-0 flex-col gap-3 border-b border-gray-100 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        {/* Search and Actions */}
+        <div className="flex shrink-0 flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between">
 
-          {/* Search Input */}
           <div className="relative w-full flex-1 sm:max-w-md">
             <Search
               size={19}
@@ -266,8 +314,7 @@ export default function Category() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search categories..."
-              aria-label="Search categories"
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-10 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-10 text-sm outline-none focus:border-blue-500"
             />
 
             {search && (
@@ -275,64 +322,54 @@ export default function Category() {
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
               >
                 <X size={18} />
               </button>
             )}
           </div>
 
-          {/* Refresh and Count */}
-          <div className="flex shrink-0 items-center justify-end gap-4">
+          <div className="flex items-center justify-end gap-4">
             <RefreshButton
               onClick={loadCategories}
               loading={loading}
             />
 
-            <div className="flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-indigo-50 px-5 py-3">
-              <span className="text-sm font-medium text-gray-600">
-                Total Categories:
-              </span>
-
-              <span className="text-lg font-bold text-indigo-700">
+            <div className="rounded-lg bg-indigo-50 px-4 py-3 text-sm text-slate-600">
+              Total Categories:{" "}
+              <strong className="text-indigo-700">
                 {categories.length}
-              </span>
+              </strong>
             </div>
           </div>
         </div>
 
-        {/* Scrollable Category Content */}
-        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5">
-
-          {/* Loading State */}
+        {/* Category List */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-20 text-sm text-slate-500">
+            <div className="flex flex-col items-center py-20 text-sm text-slate-500">
               <div className="h-9 w-9 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600" />
-
-              <p className="mt-4">
-                Loading categories...
-              </p>
+              <p className="mt-4">Loading categories...</p>
             </div>
           ) : filteredCategories.length > 0 ? (
-
-            /* Category Cards */
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-
               {filteredCategories.map((category) => (
                 <article
                   key={category.id}
-                  className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-6"
+                  className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
                 >
-
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                      <FolderOpen size={24} />
+                  {/* Category Image */}
+                  {category.image ? (
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      className="mb-4 h-44 w-full rounded-xl object-cover"
+                    />
+                  ) : (
+                    <div className="mb-4 flex h-44 w-full items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+                      <FolderOpen size={40} />
                     </div>
-
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">
-                      Category
-                    </span>
-                  </div>
+                  )}
 
                   <h2 className="wrap-break-word text-lg font-semibold text-slate-800">
                     {category.name}
@@ -342,72 +379,52 @@ export default function Category() {
                     {category.description || "No description added."}
                   </p>
 
-                  {/* Category Actions */}
-                  <div className="mt-6 grid grid-cols-3 gap-1 border-t border-slate-100 pt-4">
-
-                    {/* View */}
+                  {/* Actions */}
+                  <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4">
                     <button
                       type="button"
                       onClick={() => handleViewCourses(category)}
-                      title="View Category Details and Courses"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-2 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-sm"
                     >
-                      <Eye size={18} />
+                      <Eye size={16} />
                       View
                     </button>
 
-                    {/* Edit */}
                     <button
                       type="button"
                       onClick={() => openEditForm(category)}
-                      title="Edit Category"
-                      aria-label={`Edit ${category.name}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2 py-2.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2 py-2 text-sm text-blue-700"
                     >
                       <Edit size={15} />
                       Edit
                     </button>
 
-                    {/* Delete */}
                     <button
                       type="button"
                       onClick={() => handleDelete(category.id)}
                       disabled={deletingId !== null}
-                      title="Delete Category"
-                      aria-label={`Delete ${category.name}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2 py-2.5 text-sm text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2 py-2 text-sm text-red-600 disabled:opacity-50"
                     >
-                      {deletingId === category.id ? (
-                        <span className="text-xs">Deleting...</span>
-                      ) : (
-                        <>
-                          <Trash2 size={15} />
-                          Delete
-                        </>
-                      )}
+                      <Trash2 size={15} />
+                      {deletingId === category.id
+                        ? "Deleting..."
+                        : "Delete"}
                     </button>
-
                   </div>
                 </article>
               ))}
-
             </div>
-
           ) : (
+            <div className="flex flex-col items-center rounded-xl border border-dashed border-slate-300 py-16 text-center">
+              <FolderOpen size={40} className="text-slate-400" />
 
-            /* Empty State */
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-5 py-16 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-                <FolderOpen size={30} />
-              </div>
-
-              <h2 className="mt-4 text-lg font-semibold text-slate-800">
+              <h2 className="mt-4 text-lg font-semibold">
                 No categories found
               </h2>
 
               <p className="mt-2 text-sm text-slate-500">
                 {search
-                  ? "Try searching with a different keyword."
+                  ? "Try a different search."
                   : "Create your first category to get started."}
               </p>
 
@@ -415,9 +432,8 @@ export default function Category() {
                 <button
                   type="button"
                   onClick={openCreateForm}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  className="mt-5 rounded-lg bg-blue-600 px-4 py-2 text-white"
                 >
-                  <Plus size={17} />
                   Create Category
                 </button>
               )}
@@ -429,9 +445,11 @@ export default function Category() {
       {/* Create / Edit Modal */}
       {showForm && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeForm();
+            if (event.target === event.currentTarget && !saving) {
+              closeForm();
+            }
           }}
         >
           <div
@@ -440,7 +458,7 @@ export default function Category() {
             aria-labelledby="category-modal-title"
             className="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
           >
-            <div className="mb-6 flex items-start justify-between gap-4">
+            <div className="mb-6 flex items-start justify-between">
               <div>
                 <h2
                   id="category-modal-title"
@@ -461,73 +479,106 @@ export default function Category() {
               <button
                 type="button"
                 onClick={closeForm}
+                disabled={saving}
                 aria-label="Close modal"
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
               >
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit}>
-              {/* Category Name */}
+              {/* Name */}
               <div className="mb-5">
                 <label
                   htmlFor="category-name"
                   className="mb-2 block text-sm font-medium text-slate-700"
                 >
-                  Category Name <span className="text-red-500">*</span>
+                  Category Name *
                 </label>
 
                 <input
                   id="category-name"
                   type="text"
-                  placeholder="e.g. Surgical Courses"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
+                  placeholder="e.g. Surgical Courses"
                   required
                   autoFocus
-                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                  className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
                 />
               </div>
 
               {/* Description */}
-              <div className="mb-7">
+              <div className="mb-5">
                 <label
                   htmlFor="category-description"
                   className="mb-2 block text-sm font-medium text-slate-700"
                 >
-                  Description{" "}
-                  <span className="font-normal text-slate-400">
-                    (optional)
-                  </span>
+                  Description
                 </label>
 
                 <textarea
                   id="category-description"
-                  placeholder="Write a short description..."
                   value={description}
-                  onChange={(event) => setDescription(event.target.value)}
-                  rows={4}
-                  className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm leading-6 text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                  onChange={(event) =>
+                    setDescription(event.target.value)
+                  }
+                  rows={3}
+                  placeholder="Write a short description..."
+                  className="w-full resize-y rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
                 />
               </div>
 
-              {/* Form Actions */}
-              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              {/* Image */}
+              <div className="mb-6">
+                <label
+                  htmlFor="category-image"
+                  className="mb-2 block text-sm font-medium text-slate-700"
+                >
+                  Category Image
+                </label>
+
+                {imagePreview && (
+                  <img
+                    src={imagePreview}
+                    alt="Category preview"
+                    className="mb-3 h-40 w-full rounded-lg object-cover"
+                  />
+                )}
+
+                <input
+                  id="category-image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleImageChange}
+                  className="w-full rounded-lg border border-slate-200 p-3 text-sm"
+                />
+
+                <p className="mt-2 text-xs text-slate-500">
+                  JPEG, PNG, or WebP. Maximum size: 5 MB.
+                </p>
+              </div>
+
+              {/* Actions */}
+              <div className="flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="rounded-lg border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                  disabled={saving}
+                  className="rounded-lg border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600"
                 >
                   Cancel
                 </button>
 
                 <Button
-                 text={saving
-                    ? "Saving..."
-                    : editingId !== null
-                      ? "Save Changes"
-                      : "Create Category"}
+                  text={
+                    saving
+                      ? "Saving..."
+                      : editingId !== null
+                        ? "Save Changes"
+                        : "Create Category"
+                  }
                   type="submit"
                   disabled={saving}
                 />
@@ -536,7 +587,6 @@ export default function Category() {
           </div>
         </div>
       )}
-
     </div>
   );
 }

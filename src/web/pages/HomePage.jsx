@@ -8,11 +8,13 @@ import CertificatesSection from '../../components/Home/CertificatesSection'
 import CollegeTieUp from '../../components/Home/CollegeTieUp'
 import InternSection from '../../components/Home/InternSection'
 import HelloOdisha from '../../components/Home/HelloOdisha'
+import CoordinatorSection from '../../components/Home/CoordinatorSection'
 const HomePage = () => {
   return (
     <div className='overflow-x-hidden'>
       <HeroSection />
       <StatsSection />
+      <CoordinatorSection/>
       <CoursesByCategory
         eyebrow='LEARN BY INTEREST'
         title='Courses by'

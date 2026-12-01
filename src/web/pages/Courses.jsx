@@ -203,7 +203,7 @@ const Courses = () => {
   return (
     <section
       id='courses'
-      className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-16 pt-8 sm:pt-10'
+      className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-16 pt-15 sm:pt-15 md:pt-20'
     >
       {/* Background design */}
       <div

@@ -3,64 +3,49 @@ import { AUTH_API } from "../../config/api";
 const BASE_URL = `${AUTH_API}/category`;
 
 async function request(url, options = {}) {
+  const isFormData = options.body instanceof FormData;
+
   const response = await fetch(url, {
     ...options,
+    credentials: "include",
     headers: {
-      "Content-Type": "application/json",
+      ...(options.body && !isFormData
+        ? { "Content-Type": "application/json" }
+        : {}),
       ...options.headers,
     },
-    credentials: "include",
   });
 
-  const text = await response.text();
+  const result = await response.json();
 
-  let result = null;
-
-  try {
-    result = text ? JSON.parse(text) : null;
-  } catch {
-    result = text;
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      result?.message ||
-      result?.error ||
-      `Request failed: ${response.status}`
-    );
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "Category API failed");
   }
 
   return result;
 }
 
 export const categoryApi = {
-  getAll() {
-    return request(`${BASE_URL}/get-all`);
-  },
+  getAll: () =>
+    request(`${BASE_URL}/get-all`),
 
-  getById(id) {
-    return request(
-      `${BASE_URL}/getById/${encodeURIComponent(id)}`
-    );
-  },
+  getById: (id) =>
+    request(`${BASE_URL}/getById/${id}`),
 
-  create(data) {
-    return request(`${BASE_URL}/create-category`, {
+  create: (formData) =>
+    request(`${BASE_URL}/create-category`, {
       method: "POST",
-      body: JSON.stringify(data),
-    });
-  },
+      body: formData,
+    }),
 
-  update(id, data) {
-    return request(`${BASE_URL}/update/${encodeURIComponent(id)}`, {
+  update: (id, formData) =>
+    request(`${BASE_URL}/update/${id}`, {
       method: "PATCH",
-      body: JSON.stringify(data),
-    });
-  },
+      body: formData,
+    }),
 
-  remove(id) {
-    return request(`${BASE_URL}/delete/${encodeURIComponent(id)}`, {
+  remove: (id) =>
+    request(`${BASE_URL}/delete/${id}`, {
       method: "DELETE",
-    });
-  },
+    }),
 };

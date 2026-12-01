@@ -5,7 +5,7 @@ import ContactInfo from "../../components/contact/ContactInfo";
 
 const Contact = () => {
   return (
-    <main className="min-h-screen overflow-hidden bg-white">
+    <main className="min-h-screen overflow-hidden bg-white pt-10 lg:pt-12">
       <ContactHero />
 
       <ContactInfo />
