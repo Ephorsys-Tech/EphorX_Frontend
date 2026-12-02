@@ -138,7 +138,7 @@ const AddTrainer = () => {
           <button
             type="button"
             onClick={() => navigate("/admin/trainers")}
-            className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-indigo-600"
+            className="mb-2 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-indigo-600"
           >
             <ArrowLeft size={17} />
             Back to Trainers
@@ -222,7 +222,7 @@ const AddTrainer = () => {
                         <button
                           type="button"
                           onClick={removeAvatar}
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-red-500 hover:text-red-700"
+                          className="mt-2 cursor-pointer inline-flex items-center gap-1 text-xs font-semibold text-red-500 hover:text-red-700"
                         >
                           <X size={14} />
                           Remove image
@@ -391,7 +391,7 @@ const AddTrainer = () => {
                 type="button"
                 onClick={() => navigate("/admin/trainers")}
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>

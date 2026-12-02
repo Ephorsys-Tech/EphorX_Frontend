@@ -79,7 +79,7 @@ const ExpertDetailsModal = ({ expert, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-md"
+          className="mt-6 cursor-pointer flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-800 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-blue-700 hover:shadow-md"
         >
           Close Details
           <X size={16} />

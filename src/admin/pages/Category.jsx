@@ -291,6 +291,7 @@ export default function Category() {
             type="button"
             onClick={() => setError("")}
             aria-label="Dismiss error"
+            className="cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -322,7 +323,7 @@ export default function Category() {
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -384,7 +385,7 @@ export default function Category() {
                     <button
                       type="button"
                       onClick={() => handleViewCourses(category)}
-                      className="inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-sm"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-sm cursor-pointer"
                     >
                       <Eye size={16} />
                       View
@@ -393,7 +394,7 @@ export default function Category() {
                     <button
                       type="button"
                       onClick={() => openEditForm(category)}
-                      className="inline-flex items-center justify-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2 py-2 text-sm text-blue-700"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg cursor-pointer border border-blue-200 bg-blue-50 px-2 py-2 text-sm text-blue-700"
                     >
                       <Edit size={15} />
                       Edit
@@ -403,7 +404,7 @@ export default function Category() {
                       type="button"
                       onClick={() => handleDelete(category.id)}
                       disabled={deletingId !== null}
-                      className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2 py-2 text-sm text-red-600 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg cursor-pointer border border-red-200 bg-red-50 px-2 py-2 text-sm text-red-600 disabled:opacity-50"
                     >
                       <Trash2 size={15} />
                       {deletingId === category.id
@@ -432,7 +433,7 @@ export default function Category() {
                 <button
                   type="button"
                   onClick={openCreateForm}
-                  className="mt-5 rounded-lg bg-blue-600 px-4 py-2 text-white"
+                  className="mt-5 rounded-lg bg-blue-600 px-4 py-2 text-white cursor-pointer"
                 >
                   Create Category
                 </button>
@@ -481,7 +482,7 @@ export default function Category() {
                 onClick={closeForm}
                 disabled={saving}
                 aria-label="Close modal"
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -566,7 +567,7 @@ export default function Category() {
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-lg border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600"
+                  className="rounded-lg border border-slate-200 px-5 py-3 text-sm cursor-pointer font-semibold text-slate-600"
                 >
                   Cancel
                 </button>

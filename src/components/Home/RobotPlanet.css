@@ -1,0 +1,350 @@
+
+                .aura-page,
+                .aura-page * {
+                    box-sizing: border-box;
+                }
+
+                .aura-page {
+                    width: 100%;
+                    height: 700px;
+                    position: relative;
+                    overflow: hidden;
+                    background: #172554;
+                    color: white;
+                    font-family: Arial, sans-serif;
+                    border-radius: 20px;
+                }
+
+                .robot-canvas {
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 1;
+                    pointer-events: none;
+                }
+
+                .robot-canvas canvas {
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    pointer-events: auto;
+                }
+
+                .aura-info {
+                    position: absolute;
+                    inset: 0;
+                    z-index: 3;
+                    pointer-events: none;
+                }
+
+                .aura-layout {
+                    position: absolute;
+                    inset: 0;
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr) minmax(0, 1fr);
+                    align-items: center;
+                    gap: 0;
+                    padding: 30px 4%;
+                    pointer-events: none;
+                }
+
+                .aura-column {
+                    width: 100%;
+                    max-width: 300px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 13px;
+                    pointer-events: auto;
+                }
+
+                .aura-left {
+                    justify-self: end;
+                    margin-right: 24px;
+                }
+
+                .aura-right {
+                    justify-self: start;
+                    margin-left: 24px;
+                }
+
+                .aura-center-title {
+                    align-self: start;
+                    text-align: center;
+                    margin-top: 25px;
+                    pointer-events: none;
+                }
+
+                .aura-tag {
+                    display: inline-block;
+                    color: #93c5fd;
+                    font-size: 10px;
+                    font-weight: 700;
+                    letter-spacing: 3px;
+                    padding: 8px 13px;
+                    margin-bottom: 12px;
+                    background: rgba(59,130,246,0.12);
+                    border: 1px solid rgba(96,165,250,0.25);
+                    border-radius: 30px;
+                }
+
+                .aura-center-title h1 {
+                    color: #f8fafc;
+                    font-size: clamp(22px, 2.5vw, 34px);
+                    line-height: 1.15;
+                    margin: 8px 0;
+                }
+
+                .aura-center-title h1 span {
+                    color: #60a5fa;
+                }
+
+                .aura-center-title p {
+                    color: #bfdbfe;
+                    font-size: 15px;
+                }
+
+                .aura-heading {
+                    display: flex;
+                    align-items: center;
+                    gap: 11px;
+                    margin-bottom: 2px;
+                }
+
+                .heading-line {
+                    width: 4px;
+                    height: 22px;
+                    border-radius: 5px;
+                    background: #60a5fa;
+                    box-shadow: 0 0 12px #3b82f6;
+                }
+
+                .aura-heading h2 {
+                    color: #eff6ff;
+                    font-size: 16px;
+                    margin: 0;
+                    font-weight: 700;
+                }
+
+                .aura-column .aura-feature {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    min-height: 105px;
+                    padding: 14px;
+                    background: linear-gradient(
+                        145deg,
+                        rgba(30,64,115,.82),
+                        rgba(15,23,55,.90)
+                    );
+                    border: 1px solid rgba(96,165,250,.35);
+                    border-radius: 17px;
+                    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+                    backdrop-filter: blur(14px);
+                    transition: .3s ease;
+                }
+
+                .aura-column .aura-feature:hover {
+                    transform: translateY(-4px);
+                    border-color: #60a5fa;
+                    box-shadow: 0 12px 30px rgba(59,130,246,.25);
+                }
+
+                .aura-icon {
+                    width: 35px;
+                    height: 35px;
+                    min-width: 35px;
+                    display: grid;
+                    place-items: center;
+                    color: #bfdbfe;
+                    font-size: 18px;
+                    background: rgba(59,130,246,0.2);
+                    border: 1px solid rgba(96,165,250,0.25);
+                    border-radius: 11px;
+                }
+
+                .aura-column .aura-feature h3 {
+                    color: #f1f5f9;
+                    font-size: 13px;
+                    line-height: 1.5;
+                    margin: 0 0 5px;
+                }
+
+                .aura-column .aura-feature p {
+                    color: #cbd5e1;
+                    font-size: 12px;
+                    line-height: 1.6;
+                    margin: 0;
+                }
+
+                .aura-bottom {
+                    position: absolute;
+                    bottom: 18px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 90%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 10px;
+                    padding-top: 12px;
+                    border-top: 1px solid rgba(147,197,253,0.18);
+                    pointer-events: none;
+                }
+
+                .aura-bottom strong {
+                    color: #93c5fd;
+                    font-size: 10px;
+                    letter-spacing: 2px;
+                }
+
+                .online-dot {
+                    color: #86efac;
+                    font-size: 9px;
+                    letter-spacing: 1px;
+                }
+
+                .aura-hint {
+                    position: absolute;
+                    bottom: 5%;
+                    right: 8%;
+                    z-index: 4;
+                    color: #bfdbfe;
+                    font-size: 10px;
+                    letter-spacing: 2px;
+                    pointer-events: none;
+                }
+
+                /* TABLET */
+                @media (max-width: 900px) and (min-width: 701px) {
+                    .aura-layout {
+                        grid-template-columns: minmax(0, 1fr) minmax(200px, .7fr) minmax(0, 1fr);
+                        padding: 20px 2%;
+                    }
+
+                    .aura-left {
+                        margin-right: 10px;
+                    }
+
+                    .aura-right {
+                        margin-left: 10px;
+                    }
+
+                    .aura-column {
+                        gap: 10px;
+                    }
+
+                    .aura-column .aura-feature {
+                        min-height: 85px;
+                        padding: 9px;
+                        gap: 7px;
+                    }
+
+                    .aura-column .aura-feature h3 {
+                        font-size: 11px;
+                    }
+
+                    .aura-column .aura-feature p {
+                        font-size: 9px;
+                    }
+
+                    .aura-center-title h1 {
+                        font-size: 21px;
+                    }
+                }
+
+                /* MOBILE */
+                @media (max-width: 700px) {
+
+                
+                    .aura-page {
+                        height: 850px;
+                        border-radius: 16px;
+                    }
+
+                    .aura-layout {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        grid-template-rows: auto auto;
+                        align-content: start;
+                        gap: 12px;
+                        padding: 18px 12px;
+                        overflow: hidden;
+                    }
+
+                    .aura-center-title {
+                        grid-column: 1 / -1;
+                        grid-row: 1;
+                        margin: 0;
+                    }
+
+                    .aura-center-title h1 {
+                        font-size: 27px;
+                    }
+
+                    .aura-column {
+                        grid-row: 2;
+                        max-width: none;
+                        margin: 0;
+                        gap: 10px;
+                        justify-self: center;
+                        align-items: center;
+                    }
+
+                    .aura-column .aura-heading h2 {
+                        font-size: 14px;
+                    }
+
+                  .aura-column .aura-feature {
+                    min-height: 80px;
+                    width: 85%;
+                    padding:6px;
+                    gap: 5px;
+                    border-radius: 11px;
+}
+
+.aura-column .aura-feature h3 {
+    font-size: 12px;
+}
+
+.aura-column .aura-feature p {
+    font-size: 10px;
+}
+
+.aura-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    font-size: 11px;
+}
+                    .aura-bottom {
+                        bottom: 12px;
+                    }
+
+                    .aura-hint {
+                        display: none;
+                    }
+                }
+
+                @media (max-width: 420px) {
+
+                
+                    .aura-page {
+                        height: 850px;
+                    }
+
+                    .aura-layout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        gap: 8px;
+                    }
+
+                   .aura-column .aura-feature {
+    min-height: 75px;
+    padding: 5px;
+}
+
+.aura-column .aura-feature p {
+    font-size: 7px;
+}
+                }

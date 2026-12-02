@@ -38,7 +38,7 @@ const JobCard = ({ job, onViewDetails }) => {
         <button
           type="button"
           onClick={() => onViewDetails(job)}
-          className="group/btn flex w-full items-center justify-between rounded-xl bg-[#071927] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-sky-600"
+          className="group/btn cursor-pointer flex w-full items-center justify-between rounded-xl bg-[#071927] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-sky-600"
         >
           View Details
           <ArrowUpRight

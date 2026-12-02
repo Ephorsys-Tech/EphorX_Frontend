@@ -35,7 +35,7 @@ const FloatingContactButtons = () => {
           type="button"
           onClick={() => setDemoOpen(true)}
           aria-label="Book a Demo"
-          className="group relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#071927] text-white shadow-lg shadow-slate-900/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
+          className="group  relative flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#071927] text-white shadow-lg shadow-slate-900/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
         >
           <CalendarDays
             size={20}

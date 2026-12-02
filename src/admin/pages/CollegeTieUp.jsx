@@ -277,7 +277,7 @@ const CollegeTieUp = () => {
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                  className="absolute cursor-pointer right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
                 >
                   <X size={17} />
                 </button>
@@ -313,7 +313,7 @@ const CollegeTieUp = () => {
               type="button"
               onClick={() => setNotice("")}
               aria-label="Dismiss notice"
-              className="ml-4"
+              className="ml-4 cursor-pointer"
             >
               <X size={14} />
             </button>
@@ -393,7 +393,7 @@ const CollegeTieUp = () => {
                                 : college._id
                             );
                           }}
-                          className="flex h-9 w-9 items-center justify-center rounded-full text-[#718096] transition hover:bg-[#f0f4fa] hover:text-[#141d35]"
+                          className="flex h-9 cursor-pointer w-9 items-center justify-center rounded-full text-[#718096] transition hover:bg-[#f0f4fa] hover:text-[#141d35]"
                         >
                           <MoreVertical size={17} strokeWidth={2} />
                         </button>
@@ -406,7 +406,7 @@ const CollegeTieUp = () => {
                             <button
                               type="button"
                               onClick={() => openView(college)}
-                              className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-[#344054] transition hover:bg-[#f5f7fb]"
+                              className="flex w-full items-center cursor-pointer gap-3 px-3 py-2.5 text-left text-sm text-[#344054] transition hover:bg-[#f5f7fb]"
                             >
                               <Eye size={15} />
                               <span>View</span>
@@ -415,7 +415,7 @@ const CollegeTieUp = () => {
                             <button
                               type="button"
                               onClick={() => openEdit(college)}
-                              className="flex w-full items-center gap-3 px-3 text-left text-sm text-[#344054] transition hover:bg-[#f5f7fb]"
+                              className="flex w-full items-center cursor-pointer gap-3 px-3 text-left text-sm text-[#344054] transition hover:bg-[#f5f7fb]"
                             >
                               <Pencil size={15} />
                               <span>Edit</span>
@@ -424,7 +424,7 @@ const CollegeTieUp = () => {
                             <button
                               type="button"
                               onClick={() => handleDelete(college)}
-                              className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-red-600 transition hover:bg-red-50"
+                              className="flex w-full items-center cursor-pointer gap-3 px-3 py-2.5 text-left text-sm text-red-600 transition hover:bg-red-50"
                             >
                               <Trash2 size={15} />
                               <span>Delete</span>
@@ -477,7 +477,7 @@ const CollegeTieUp = () => {
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-lg px-2 text-2xl text-[#718096] hover:bg-gray-100"
+                className="rounded-lg cursor-pointer px-2 text-2xl text-[#718096] hover:bg-gray-100"
                 aria-label="Close modal"
               >
                 <X size={16} />
@@ -525,7 +525,7 @@ const CollegeTieUp = () => {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="mt-7 w-full rounded-xl bg-[#2563ff] px-5 py-3 font-semibold text-white hover:bg-blue-700"
+                  className="mt-7 w-full cursor-pointer rounded-xl bg-[#2563ff] px-5 py-3 font-semibold text-white hover:bg-blue-700"
                 >
                   Close
                 </button>
@@ -605,7 +605,7 @@ const CollegeTieUp = () => {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="flex-1 rounded-xl border border-[#d0d7e2] px-5 py-3 font-semibold text-[#596579] hover:bg-gray-50"
+                    className="flex-1 cursor-pointer rounded-xl border border-[#d0d7e2] px-5 py-3 font-semibold text-[#596579] hover:bg-gray-50"
                   >
                     Cancel
                   </button>

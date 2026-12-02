@@ -107,7 +107,7 @@ const CertificatesSection = () => {
                   <button
                     type='button'
                     onClick={() => setSelectedCertificate(certificate)}
-                    className='mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2'
+                    className='mt-5  flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2'
                   >
                     View certificate
                   </button>

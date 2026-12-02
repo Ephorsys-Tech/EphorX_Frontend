@@ -272,7 +272,7 @@ export default function ViewCourse() {
           <button
             type="button"
             onClick={backToCourses}
-            className="mb-2 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="mb-2 cursor-pointer inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
             <ArrowLeft size={17} />
             Back to Courses
@@ -292,7 +292,7 @@ export default function ViewCourse() {
         <button
           type="button"
           onClick={backToCourses}
-          className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
+          className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
         >
           <ArrowLeft size={18} />
           Back to Courses
@@ -313,7 +313,7 @@ export default function ViewCourse() {
           <button
             type="button"
             onClick={editCourse}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             <Pencil size={17} />
             Edit Course
@@ -490,7 +490,7 @@ export default function ViewCourse() {
                   <button
                     type="button"
                     onClick={editCourse}
-                    className="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="mt-4 cursor-pointer text-sm font-semibold text-indigo-600 hover:text-indigo-700"
                   >
                     Upload Syllabus
                   </button>
@@ -503,7 +503,7 @@ export default function ViewCourse() {
               <button
                 type="button"
                 onClick={backToCourses}
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                className="rounded-xl cursor-pointer border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
               >
                 Back to Courses
               </button>
@@ -511,7 +511,7 @@ export default function ViewCourse() {
               <button
                 type="button"
                 onClick={editCourse}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 <Pencil size={17} />
                 Edit Course

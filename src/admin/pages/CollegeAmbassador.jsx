@@ -166,12 +166,12 @@ export default function CollegeAmbassadors() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-5 bg-slate-50 p-4 sm:p-6">
+    <div className="flex h-full min-h-0 flex-col gap-5 bg-slate-50 px-4 sm:px-6 lg:px-8 py-2">
 
       {/* Page heading */}
       <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">
+          <h1 className="text-3xl font-bold text-slate-800">
             College Ambassadors
           </h1>
 
@@ -205,7 +205,7 @@ export default function CollegeAmbassadors() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                className="absolute cursor-pointer right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
                 aria-label="Clear search"
               >
                 <X size={17} />

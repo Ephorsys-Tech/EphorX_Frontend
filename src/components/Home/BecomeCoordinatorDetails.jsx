@@ -382,7 +382,7 @@ export default function BecomeCoordinator() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group flex w-full sm:col-span-2 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="cursor-pointer group flex w-full sm:col-span-2 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-blue-800 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? "Submitting..." : "Submit Application"}
 

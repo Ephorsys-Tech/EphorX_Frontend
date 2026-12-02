@@ -24,7 +24,7 @@ export default function OtpVerificationForm({
 
     return (
         <>
-            <button type="button" onClick={onBack} className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-sky-600">
+            <button type="button" onClick={onBack} className="cursor-pointer mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-sky-600">
                 <ArrowLeft size={16} /> Back to sign in
             </button>
 

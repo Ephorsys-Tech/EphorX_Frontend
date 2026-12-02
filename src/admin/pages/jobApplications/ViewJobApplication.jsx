@@ -65,7 +65,7 @@ export default function ViewJobApplication () {
         <button
           type='button'
           onClick={() => navigate('/admin/apply-jobs')}
-          className='mt-4 text-sm font-semibold text-blue-600 hover:underline'
+          className='mt-4 text-sm font-semibold text-blue-600 hover:underline cursor-pointer'
         >
           Back to applications
         </button>
@@ -87,7 +87,7 @@ export default function ViewJobApplication () {
       <button
         type='button'
         onClick={() => navigate('/admin/apply-jobs')}
-        className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600'
+        className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600 cursor-pointer'
       >
         <ArrowLeft size={18} />
         Back to Applications

@@ -46,7 +46,7 @@ export default function LoginForm({
             <button
               type="button"
               onClick={onForgotPassword}
-              className="text-xs font-semibold text-sky-600 hover:text-sky-700"
+              className="text-xs font-semibold text-sky-600 hover:text-sky-700 cursor-pointer"
             >
               Forgot password?
             </button>

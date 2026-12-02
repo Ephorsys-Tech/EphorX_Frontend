@@ -65,7 +65,7 @@ const LogoutModal = ({ onClose }) => {
             onClick={onClose}
             disabled={loading}
             aria-label='Close logout dialog'
-            className='rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50'
+            className='rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50 cursor-pointer'
           >
             <X size={20} />
           </button>
@@ -99,7 +99,7 @@ const LogoutModal = ({ onClose }) => {
             type='button'
             onClick={onClose}
             disabled={loading}
-            className='flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50'
+            className='flex h-11 items-center cursor-pointer justify-center gap-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50'
           >
             <X size={16} />
             Cancel
@@ -109,7 +109,7 @@ const LogoutModal = ({ onClose }) => {
             type='button'
             onClick={handleLogout}
             disabled={loading}
-            className='flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-70'
+            className='flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-70 cursor-pointer'
           >
             {loading ? (
               <>

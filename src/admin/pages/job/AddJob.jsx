@@ -199,7 +199,7 @@ export default function AddJob() {
       <button
         type="button"
         onClick={() => navigate("/admin/jobs")}
-        className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+        className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
       >
         <ArrowLeft size={17} />
         Back to Jobs
@@ -230,7 +230,7 @@ export default function AddJob() {
             <button
               type="button"
               onClick={() => setError("")}
-              className="text-red-500 hover:text-red-700"
+              className="text-red-500 hover:text-red-700 cursor-pointer"
               aria-label="Close error message"
             >
               <X size={18} />
@@ -514,7 +514,7 @@ export default function AddJob() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>

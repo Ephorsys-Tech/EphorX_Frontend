@@ -244,7 +244,7 @@ export default function JobApplications() {
               type="button"
               onClick={() => setError("")}
               aria-label="Dismiss error"
-              className="shrink-0"
+              className="shrink-0 cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -284,7 +284,7 @@ export default function JobApplications() {
                 <button
                   type="button"
                   onClick={() => navigate("/admin/add-job-application")}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                  className="mt-5 cursor-pointer inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
                 >
                   <Plus size={17} />
                   Add Application

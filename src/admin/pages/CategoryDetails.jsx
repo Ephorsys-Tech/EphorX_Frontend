@@ -139,7 +139,7 @@ export default function CategoryDetails() {
           <button
             type="button"
             onClick={() => navigate("/admin/category")}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="mt-4 cursor-pointer  inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             <ArrowLeft size={16} />
             Back to Categories
@@ -157,7 +157,7 @@ export default function CategoryDetails() {
         <button
           type="button"
           onClick={() => navigate("/admin/category")}
-          className="mt-4 rounded-lg border border-slate-200 px-4 py-2 text-sm"
+          className="mt-4  cursor-pointer rounded-lg border border-slate-200 px-4 py-2 text-sm"
         >
           Back to Categories
         </button>
@@ -173,7 +173,7 @@ export default function CategoryDetails() {
         <button
           type="button"
           onClick={() => navigate("/admin/category")}
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
+          className="mb-6 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
         >
           <ArrowLeft size={18} />
           Back to Categories
@@ -256,7 +256,7 @@ export default function CategoryDetails() {
                     type="button"
                     onClick={() => setSearch("")}
                     aria-label="Clear search"
-                    className="rounded p-1 text-slate-400 hover:bg-slate-100"
+                    className="rounded cursor-pointer p-1 text-slate-400 hover:bg-slate-100"
                   >
                     <X size={16} />
                   </button>
@@ -303,7 +303,7 @@ export default function CategoryDetails() {
                             `/admin/view-course/${encodeURIComponent(courseId)}`
                           )
                         }
-                        className="mt-5 border-t border-slate-100 pt-4 text-left text-sm font-semibold text-blue-600 transition hover:text-blue-800"
+                        className="mt-5 cursor-pointer border-t border-slate-100 pt-4 text-left text-sm font-semibold text-blue-600 transition hover:text-blue-800"
                       >
                         View Course Details →
                       </button>

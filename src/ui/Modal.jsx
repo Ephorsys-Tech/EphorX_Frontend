@@ -62,7 +62,7 @@ export default function Modal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
+                  className="rounded-lg cursor-pointer p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
                 >
                   <X size={20} />
                 </button>

@@ -75,7 +75,7 @@ export default function DashboardWelcome({ adminImage, onNavigate }) {
           <h2 className="text-lg font-bold">Quick Actions</h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 cursor-pointer">
           {quickActions.map((item, index) => {
             const Icon = item.icon;
 
@@ -84,7 +84,7 @@ export default function DashboardWelcome({ adminImage, onNavigate }) {
                 type="button"
                 key={item.key}
                 onClick={() => onNavigate(item.path)}
-                className="flex min-h-22.5 flex-col items-center justify-center gap-2 rounded-xl border border-white/70 bg-white px-2 py-3 text-center text-xs font-bold text-slate-800 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="flex min-h-22.5 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-white/70 bg-white px-2 py-3 text-center text-xs font-bold text-slate-800 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <span
                   className={`grid h-10 w-10 place-items-center rounded-full ${iconColors[index % iconColors.length]}`}

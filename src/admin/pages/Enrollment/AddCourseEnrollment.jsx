@@ -96,7 +96,7 @@ const AddCourseEnrollment = ({
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                        className="rounded-lg p-2 cursor-pointer text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                     >
                         <X size={20} />
                     </button>
@@ -213,7 +213,7 @@ const AddCourseEnrollment = ({
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                            className="rounded-xl cursor-pointer border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                         >
                             Cancel
                         </button>

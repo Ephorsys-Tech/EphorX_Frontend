@@ -168,7 +168,7 @@ const EditTrainer = () => {
                         <button
                             type="button"
                             onClick={() => navigate("/admin/trainers")}
-                            className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                            className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
                         >
                             <ArrowLeft size={17} />
                             Back to Trainers
@@ -376,7 +376,7 @@ const EditTrainer = () => {
                             type="button"
                             onClick={() => navigate("/admin/trainers")}
                             disabled={saving}
-                            className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-lg cursor-pointer border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Cancel
                         </button>

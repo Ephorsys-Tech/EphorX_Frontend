@@ -8,7 +8,7 @@ import WhyEphorX from "../../components/about/WhyEphorX";
 
 const About = () => {
   return (
-    <main className="min-h-screen overflow-hidden bg-white pt-8 sm:pt-8 lg:pt-12">
+    <main className="min-h-screen overflow-hidden bg-white pt-2 sm:pt-8 lg:pt-12">
       <AboutHero />
       <AboutIntro />
       <OurTeam/>

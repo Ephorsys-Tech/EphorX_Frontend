@@ -42,7 +42,7 @@ export default function AmbassadorActionMenu({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+        className="rounded-lg p-2 text-slate-500 transition cursor-pointer hover:bg-slate-100 hover:text-slate-800"
         aria-label="Open actions"
         aria-expanded={isOpen}
       >
@@ -66,7 +66,7 @@ export default function AmbassadorActionMenu({
           <button
             type="button"
             onClick={() => handleAction(onEdit)}
-            className="flex w-full items-center gap-3 px-4 pt-3 text-sm text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-600"
+            className="flex w-full items-center gap-3 px-4 pt-3 text-sm text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer"
           >
             <Pencil size={16} />
             <span>Edit</span>
@@ -76,7 +76,7 @@ export default function AmbassadorActionMenu({
           <button
             type="button"
             onClick={() => handleAction(onDelete)}
-            className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 transition hover:bg-red-50"
+            className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 transition hover:bg-red-50 cursor-pointer"
           >
             <Trash2 size={16} />
             <span>Delete</span>

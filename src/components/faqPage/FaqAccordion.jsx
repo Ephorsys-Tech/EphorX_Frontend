@@ -275,7 +275,7 @@ const FaqAccordion = () => {
 
                     <span
                       aria-hidden='true'
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-lg leading-none transition-colors duration-300 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center cursor-pointer rounded-full border text-lg leading-none transition-colors duration-300 ${
                         isOpen
                           ? 'border-blue-700 bg-blue-700 text-white'
                           : 'border-slate-300 text-slate-500'
@@ -323,7 +323,7 @@ const FaqAccordion = () => {
               <button
                 type='button'
                 onClick={resetFilters}
-                className='mt-5 rounded-full bg-blue-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800'
+                className='mt-5 cursor-pointer rounded-full bg-blue-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800'
               >
                 Show all questions
               </button>

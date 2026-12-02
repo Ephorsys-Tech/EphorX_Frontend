@@ -290,7 +290,7 @@ const CodeEditor = ({ t }) => {
         <button
           type='button'
           onClick={() => setRan(true)}
-          className='inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-3 py-1 text-xs font-bold text-slate-950 transition hover:bg-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
+          className='inline-flex items-center gap-1.5 cursor-pointer rounded-md bg-emerald-400 px-3 py-1 text-xs font-bold text-slate-950 transition hover:bg-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
         >
           <Play size={12} aria-hidden='true' />
           {t.run}
@@ -390,7 +390,7 @@ export default function HelloOdisha () {
                     type='button'
                     aria-pressed={lang === opt.id}
                     onClick={() => setLang(opt.id)}
-                    className={`rounded-md px-3 py-1 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                    className={`rounded-md cursor-pointer px-3 py-1 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                       lang === opt.id
                         ? 'bg-amber-300 text-blue-950'
                         : 'text-blue-200 hover:text-white'

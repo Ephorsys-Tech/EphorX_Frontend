@@ -285,7 +285,7 @@ const ViewTrainer = () => {
             <button
               type="button"
               onClick={() => navigate("/admin/trainers")}
-              className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+              className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 cursor-pointer"
             >
               Back to List
             </button>
@@ -295,7 +295,7 @@ const ViewTrainer = () => {
               onClick={() =>
                 navigate(`/admin/edit-trainer/${trainer._id}`)
               }
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+              className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
             >
               <Edit size={17} />
               Edit Trainer

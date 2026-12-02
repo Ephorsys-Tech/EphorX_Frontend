@@ -292,7 +292,7 @@ export default function Course() {
               type="button"
               onClick={() => setError("")}
               aria-label="Dismiss error"
-              className="rounded p-1 hover:bg-red-100"
+              className="rounded p-1 cursor-pointer hover:bg-red-100"
             >
               <X size={16} />
             </button>
@@ -365,7 +365,7 @@ export default function Course() {
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                  className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
                 >
                   <Plus size={17} />
                   Add Course
@@ -377,7 +377,7 @@ export default function Course() {
                     setSearchTerm("");
                     setSelectedCategory("all");
                   }}
-                  className="mt-5 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="mt-5 rounded-lg  cursor-pointer border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                   Clear Filters
                 </button>
@@ -493,7 +493,7 @@ export default function Course() {
                         <button
                           type="button"
                           onClick={() => handleView(course)}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
                         >
                           <Eye size={16} />
                           View
@@ -502,7 +502,7 @@ export default function Course() {
                         <button
                           type="button"
                           onClick={() => handleEdit(course)}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+                          className="inline-flex cursor-pointer flex-1 items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
                         >
                           <Edit size={16} />
                           Edit
@@ -512,7 +512,7 @@ export default function Course() {
                           type="button"
                           onClick={() => setDeletingCourse(course)}
                           aria-label={`Delete ${course.title || "course"}`}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-red-600 transition hover:bg-red-100"
+                          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-red-600 transition hover:bg-red-100"
                         >
                           <Trash2 size={16} />
                           Delete
@@ -571,7 +571,7 @@ export default function Course() {
                 onClick={() => setDeletingCourse(null)}
                 disabled={deleting}
                 aria-label="Close delete dialog"
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
+                className="rounded-lg p-2 cursor-pointer text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
               >
                 <X size={19} />
               </button>
@@ -597,7 +597,7 @@ export default function Course() {
                 type="button"
                 onClick={() => setDeletingCourse(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                className="rounded-lg cursor-pointer border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -606,7 +606,7 @@ export default function Course() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center  cursor-pointer gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {deleting && (
                   <RefreshCw

@@ -99,7 +99,7 @@ export default function ContactDetailsModal({ contact, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close contact details"
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -243,7 +243,7 @@ export default function ContactDetailsModal({ contact, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 cursor-pointer"
             >
               Close
             </button>

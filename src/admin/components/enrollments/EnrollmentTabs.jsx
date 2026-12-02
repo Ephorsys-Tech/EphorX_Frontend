@@ -10,7 +10,7 @@ const EnrollmentTabs = ({ activeTab, setActiveTab }) => {
         <button
           key={tab.id}
           onClick={() => setActiveTab(tab.id)}
-          className={`border-b-2 px-5 py-3 text-sm font-semibold transition ${
+          className={`border-b-2 px-5 py-3 text-sm font-semibold transition cursor-pointer ${
             activeTab === tab.id
               ? "border-blue-600 text-blue-600"
               : "border-transparent text-slate-500 hover:text-blue-600"

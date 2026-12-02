@@ -93,7 +93,7 @@ const CampaignPopup = () => {
           type="button"
           onClick={handleClose}
           aria-label="Close campaign"
-          className="absolute right-3 top-3 z-30 rounded-full bg-white p-2 text-gray-800 shadow-md transition hover:rotate-90 hover:bg-gray-100"
+          className="absolute right-3 top-3 z-30 cursor-pointer rounded-full bg-white p-2 text-gray-800 shadow-md transition hover:rotate-90 hover:bg-gray-100"
         >
           <X size={19} />
         </button>

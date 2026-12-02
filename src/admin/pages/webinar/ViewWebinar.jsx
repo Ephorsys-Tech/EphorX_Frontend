@@ -168,7 +168,7 @@ const ViewWebinar = () => {
         <button
           type="button"
           onClick={() => navigate("/admin/webinars")}
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600 cursor-pointer"
         >
           <ArrowLeft size={18} />
           Back to Webinars
@@ -191,7 +191,7 @@ const ViewWebinar = () => {
             <button
               type="button"
               onClick={fetchWebinar}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
               <RefreshCw size={16} />
               Try Again
@@ -200,7 +200,7 @@ const ViewWebinar = () => {
             <button
               type="button"
               onClick={() => navigate("/admin/webinars")}
-              className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer"
             >
               Back to Webinars
             </button>

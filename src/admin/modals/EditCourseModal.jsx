@@ -651,7 +651,7 @@ export default function EditCourseModal({
                                     <button
                                         type="button"
                                         onClick={removeImage}
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600 cursor-pointer"
                                     >
                                         <X size={14} />
                                         Remove selected replacement
@@ -696,7 +696,7 @@ export default function EditCourseModal({
                                     <button
                                         type="button"
                                         onClick={removeSyllabus}
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600 cursor-pointer"
                                     >
                                         <X size={14} />
                                         Remove selected replacement
@@ -712,7 +712,7 @@ export default function EditCourseModal({
                                 type="button"
                                 onClick={onClose}
                                 disabled={saving}
-                                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+                                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
                             >
                                 Cancel
                             </button>

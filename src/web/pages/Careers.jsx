@@ -4,7 +4,7 @@ import WhyJoinUs from "../../components/careers/WhyJoinUs"
 
 const Careers = () => {
   return (
-     <main className="pt-8 lg:pt-12">
+     <main className="pt-4 lg:pt-12">
       <WhyJoinUs />
       <OpenPositions />
       <CareerCTA />

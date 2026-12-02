@@ -175,7 +175,7 @@ const SyllabusLeads = () => {
                         <button
                             type="button"
                             onClick={() => setError("")}
-                            className="shrink-0 rounded p-1 transition hover:bg-red-100"
+                            className="shrink-0 rounded p-1 transition hover:bg-red-100 cursor-pointer"
                             aria-label="Dismiss error"
                         >
                             <X size={16} />
@@ -207,7 +207,7 @@ const SyllabusLeads = () => {
                                 type="button"
                                 onClick={() => setSearchTerm("")}
                                 aria-label="Clear search"
-                                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition hover:text-gray-700"
                             >
                                 <X size={18} />
                             </button>
@@ -271,7 +271,7 @@ const SyllabusLeads = () => {
                                     <button
                                         type="button"
                                         onClick={() => setSearchTerm("")}
-                                        className="mt-4 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                                        className="mt-4 rounded-xl border cursor-pointer border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
                                     >
                                         Clear Search
                                     </button>
@@ -374,7 +374,7 @@ const SyllabusLeads = () => {
                                                                             : lead._id
                                                                     )
                                                                 }
-                                                                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                                                                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
                                                                 aria-label={`Actions for ${lead.fullName}`}
                                                                 aria-expanded={openActionId === lead._id}
                                                             >
@@ -386,7 +386,7 @@ const SyllabusLeads = () => {
                                                                     <button
                                                                         type="button"
                                                                         aria-label="Close actions menu"
-                                                                        className="fixed inset-0 z-10 cursor-default"
+                                                                        className="fixed inset-0 z-10 cursor-pointer"
                                                                         onClick={() =>
                                                                             setOpenActionId(null)
                                                                         }
@@ -399,7 +399,7 @@ const SyllabusLeads = () => {
                                                                                 setOpenActionId(null);
                                                                                 navigate(`/admin/view-lead/${lead._id}`);
                                                                             }}
-                                                                            className="flex w-full items-center gap-3 px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-50"
+                                                                            className="flex cursor-pointer w-full items-center gap-3 px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-50"
                                                                         >
                                                                             <Eye size={16} />
                                                                             View
@@ -411,7 +411,7 @@ const SyllabusLeads = () => {
                                                                                 setOpenActionId(null);
                                                                                 navigate(`/admin/edit-lead/${lead._id}`);
                                                                             }}
-                                                                            className="flex w-full items-center gap-3 px-4  text-sm text-gray-700 transition hover:bg-gray-50"
+                                                                            className="flex w-full items-center gap-3 px-4 cursor-pointer text-sm text-gray-700 transition hover:bg-gray-50"
                                                                         >
                                                                             <Pencil size={16} />
                                                                             Edit
@@ -423,7 +423,7 @@ const SyllabusLeads = () => {
                                                                                 setOpenActionId(null);
                                                                                 setDeleteTarget(lead);
                                                                             }}
-                                                                            className="flex w-full items-center gap-3 px-4 py-2 text-sm text-red-600 transition hover:bg-red-50"
+                                                                            className="flex w-full items-center gap-3 px-4 py-2 cursor-pointer text-sm text-red-600 transition hover:bg-red-50"
                                                                         >
                                                                             <Trash2 size={16} />
                                                                             Delete
@@ -497,7 +497,7 @@ const SyllabusLeads = () => {
                                 type="button"
                                 disabled={deleting}
                                 onClick={() => setDeleteTarget(null)}
-                                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                                className="rounded-xl border border-gray-200 cursor-pointer px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
                             >
                                 Cancel
                             </button>
@@ -506,7 +506,7 @@ const SyllabusLeads = () => {
                                 type="button"
                                 disabled={deleting}
                                 onClick={handleDelete}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                                className="inline-flex items-center justify-center cursor-pointer gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 {deleting && (
                                     <RefreshCw

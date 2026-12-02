@@ -240,7 +240,7 @@ const Enrollment = ({ onAddWebinar, onAddCourse }) => {
                             <button
                                 type="button"
                                 onClick={fetchEnrollments}
-                                className="mt-4 rounded-lg bg-[#4935F5] px-5 py-2 text-sm font-semibold text-white hover:bg-[#3826DB]"
+                                className="mt-4 cursor-pointer rounded-lg bg-[#4935F5] px-5 py-2 text-sm font-semibold text-white hover:bg-[#3826DB]"
                             >
                                 Try Again
                             </button>

@@ -159,7 +159,7 @@ const BookDemoModal = ({ onClose }) => {
           <button
             type="button"
             onClick={handleClose}
-            className="mt-5 rounded-xl bg-[#071927] px-7 py-2.5 text-sm font-bold text-white transition hover:bg-sky-600"
+            className="mt-5 cursor-pointer rounded-xl bg-[#071927] px-7 py-2.5 text-sm font-bold text-white transition hover:bg-sky-600"
           >
             Close
           </button>
@@ -336,7 +336,7 @@ const BookDemoModal = ({ onClose }) => {
               <button
                 type="submit"
                 disabled={loading || coursesLoading || courses.length === 0}
-                className="w-full rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition duration-300 hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition duration-300 hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Submitting..." : "Book My Free Demo"}
               </button>

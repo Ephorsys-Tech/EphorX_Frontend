@@ -148,7 +148,7 @@ const OpenPositions = () => {
                 type="button"
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 transition hover:text-blue-700"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 transition hover:text-blue-700 cursor-pointer"
               >
                 Clear
               </button>

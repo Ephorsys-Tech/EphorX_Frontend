@@ -211,7 +211,7 @@ export default function Contacts() {
                         <button
                             type="button"
                             onClick={loadContacts}
-                            className="font-semibold underline"
+                            className="cursor-pointer font-semibold underline"
                         >
                             Retry
                         </button>
@@ -245,7 +245,7 @@ export default function Contacts() {
                                     type="button"
                                     onClick={() => setSearch("")}
                                     aria-label="Clear search"
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400 transition hover:text-gray-700"
                                 >
                                     <X size={18} />
                                 </button>
@@ -366,7 +366,7 @@ export default function Contacts() {
                                                                 aria-expanded={
                                                                     openActionId === contactId
                                                                 }
-                                                                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                                                                className="inline-flex h-10 w-10 items-center justify-center cursor-pointer rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
                                                             >
                                                                 <MoreVertical size={20} />
                                                             </button>
@@ -381,7 +381,7 @@ export default function Contacts() {
                                                                             setSelectedContact(contact);
                                                                             setOpenActionId(null);
                                                                         }}
-                                                                        className="flex w-full items-center gap-3 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50"
+                                                                        className="flex w-full cursor-pointer items-center gap-3 px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50"
                                                                     >
                                                                         <Eye
                                                                             size={16}
@@ -397,7 +397,7 @@ export default function Contacts() {
                                                                             setEditingContact(contact);
                                                                             setOpenActionId(null);
                                                                         }}
-                                                                        className="flex w-full items-center gap-3 px-4  text-sm text-slate-700 transition hover:bg-slate-50"
+                                                                        className="flex w-full cursor-pointer items-center gap-3 px-4  text-sm text-slate-700 transition hover:bg-slate-50"
                                                                     >
                                                                         <Pencil
                                                                             size={16}
@@ -414,7 +414,7 @@ export default function Contacts() {
                                                                         onClick={() =>
                                                                             handleDeleteContact(contact)
                                                                         }
-                                                                        className="flex w-full items-center gap-3 px-4 py-2 text-sm text-red-600 transition hover:bg-red-50"
+                                                                        className="flex w-full items-center cursor-pointer gap-3 px-4 py-2 text-sm text-red-600 transition hover:bg-red-50"
                                                                     >
                                                                         <Trash2 size={16} />
                                                                         Delete
@@ -462,7 +462,7 @@ export default function Contacts() {
                             <button
                                 type="button"
                                 onClick={() => setSearch("")}
-                                className="mt-5 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                                className="mt-5 rounded-lg cursor-pointer bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                             >
                                 Clear Search
                             </button>
