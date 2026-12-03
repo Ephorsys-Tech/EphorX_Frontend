@@ -358,7 +358,7 @@ export default function EditCourse() {
         <button
           type="button"
           onClick={() => navigate("/admin/course")}
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-indigo-600"
+          className="mb-6 inline-flex items-center cursor-pointer gap-2 text-sm font-medium text-slate-600 transition hover:text-indigo-600"
         >
           <ArrowLeft size={18} />
           Back to Courses
@@ -637,7 +637,7 @@ export default function EditCourse() {
                     const input = document.getElementById("courseImage");
                     if (input) input.value = "";
                   }}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                  className="mt-2 cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-red-600"
                 >
                   <X size={14} />
                   Remove selected replacement
@@ -691,7 +691,7 @@ export default function EditCourse() {
                     const input = document.getElementById("syllabusPdf");
                     if (input) input.value = "";
                   }}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                  className="mt-2 cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-red-600"
                 >
                   <X size={14} />
                   Remove selected replacement
@@ -705,7 +705,7 @@ export default function EditCourse() {
             <button
               type="button"
               onClick={() => navigate("/admin/course")}
-              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="rounded-xl cursor-pointer border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
             >
               Cancel
             </button>

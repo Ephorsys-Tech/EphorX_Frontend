@@ -6,6 +6,8 @@ import { ArrowRight } from 'lucide-react'
 import { categoryApi } from '../../admin/api/categoryApi.js'
 import { courseApi } from '../../admin/api/courseApi.js'
 
+// import aboutImage from "../../assets/aboutImage.png"
+
 // Find the category image from whichever field your backend uses
 const getCategoryImage = category => {
   const value =
@@ -32,7 +34,7 @@ function Thumb ({ src, title }) {
         loading='lazy'
          decoding="async"
         onError={() => setFailed(true)}
-        className='h-[88px] w-[88px] shrink-0 rounded-lg object-cover'
+        className='h-22 w-22 shrink-0 rounded-lg object-cover'
       />
     )
   }
@@ -40,12 +42,34 @@ function Thumb ({ src, title }) {
   return (
     <div
       aria-hidden='true'
-      className='flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0b2a5b] to-blue-700 text-3xl font-bold text-white'
+      className='flex h-22 w-22 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-[#0b2a5b] to-blue-700 text-3xl font-bold text-white'
     >
       {title.trim().charAt(0).toUpperCase()}
     </div>
   )
 }
+
+// function Thumb({ src, title }) {
+//   const [imageFailed, setImageFailed] = useState(false)
+
+//   const imageSrc =
+//     src && !imageFailed
+//       ? src
+//       : aboutImage
+
+//   return (
+//     <img
+//       src={imageSrc}
+//       alt={title || 'Category'}
+//       loading='lazy'
+//       decoding='async'
+//       onError={() => {
+//         if (!imageFailed) setImageFailed(true)
+//       }}
+//       className='h-[88px] w-[88px] shrink-0 rounded-lg object-cover'
+//     />
+//   )
+// }
 
 function CategoryCard ({ title, image, courses, to, index = 0 }) {
   return (
@@ -58,7 +82,7 @@ function CategoryCard ({ title, image, courses, to, index = 0 }) {
     >
       <Link
         to={to}
-        className='group relative flex h-full min-h-[130px] gap-4 overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-sky-50 via-blue-50 to-blue-100 p-3 transition duration-300 hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2'
+        className='group relative flex h-full min-h-32.5 gap-4 overflow-hidden rounded-xl border border-blue-100 bg-linear-to-br from-sky-50 via-blue-50 to-blue-100 p-3 transition duration-300 hover:border-blue-600 hover:shadow-lg hover:shadow-blue-900/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2'
       >
         {/* Card background design */}
         <div
@@ -66,11 +90,11 @@ function CategoryCard ({ title, image, courses, to, index = 0 }) {
           className='pointer-events-none absolute inset-0 overflow-hidden'
         >
           {/* Soft diagonal light streaks */}
-          <div className='absolute -top-10 left-[18%] h-52 w-24 -skew-x-[28deg] bg-gradient-to-b from-white/70 to-white/0 transition-transform duration-500 group-hover:translate-x-3' />
-          <div className='absolute -top-10 left-[42%] h-52 w-12 -skew-x-[28deg] bg-gradient-to-b from-white/60 to-white/0 transition-transform duration-500 group-hover:translate-x-4' />
-          <div className='absolute -top-10 left-[62%] h-52 w-28 -skew-x-[28deg] bg-gradient-to-b from-white/50 to-white/0 transition-transform duration-500 group-hover:translate-x-2' />
+          <div className='absolute -top-10 left-[18%] h-52 w-24 skew-x-[-28deg] bg-linear-to-b from-white/70 to-white/0 transition-transform duration-500 group-hover:translate-x-3' />
+          <div className='absolute -top-10 left-[42%] h-52 w-12 skew-x-[-28deg] bg-linear-to-b from-white/60 to-white/0 transition-transform duration-500 group-hover:translate-x-4' />
+          <div className='absolute -top-10 left-[62%] h-52 w-28 skew-x-[-28deg] bg-linear-to-b from-white/50 to-white/0 transition-transform duration-500 group-hover:translate-x-2' />
           {/* Corner shapes */}
-          <div className='absolute -bottom-10 -left-8 h-20 w-44 -rotate-[16deg] bg-blue-200/60' />
+          <div className='absolute -bottom-10 -left-8 h-20 w-44 rotate-[-16deg] bg-blue-200/60' />
           <div className='absolute -right-10 -top-10 h-28 w-28 rounded-full bg-blue-200/50 blur-xl' />
           <div className='absolute -bottom-12 right-6 h-24 w-24 rounded-full bg-sky-200/50 blur-xl' />
         </div>
@@ -102,7 +126,7 @@ function CategoryCard ({ title, image, courses, to, index = 0 }) {
 function CardSkeleton () {
   return (
     <div className='flex animate-pulse gap-4 rounded-xl border border-slate-200 bg-white p-3'>
-      <div className='h-[88px] w-[88px] rounded-lg bg-slate-100' />
+      <div className='h-22 w-22 rounded-lg bg-slate-100' />
       <div className='flex-1 space-y-3 py-1'>
         <div className='h-4 w-3/4 rounded bg-slate-100' />
         <div className='h-5 w-1/3 rounded-full bg-slate-100' />
@@ -207,7 +231,7 @@ export default function CoursesByCategory ({
           {showButton && (
             <Link
               to='/Courses'
-              className='group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2'
+              className='cursor-pointer group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2'
             >
               {buttonText}
               <ArrowRight

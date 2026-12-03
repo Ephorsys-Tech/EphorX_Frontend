@@ -358,7 +358,7 @@ const Trainer = () => {
                                     : trainer._id
                                 )
                               }
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-transparent text-slate-500 transition hover:border-slate-200 hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                              className="inline-flex cursor-pointer h-9 w-9 items-center justify-center rounded-lg border border-transparent text-slate-500 transition hover:border-slate-200 hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                             >
                               <MoreHorizontal size={21} />
                             </button>
@@ -369,7 +369,7 @@ const Trainer = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleAction("view", trainer)}
-                                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50"
+                                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50 cursor-pointer"
                                 >
                                   <Eye size={16} className="text-slate-500" />
                                   View
@@ -389,7 +389,7 @@ const Trainer = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleAction("delete", trainer)}
-                                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-600 transition hover:bg-red-50"
+                                  className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-600 transition hover:bg-red-50"
                                 >
                                   <Trash size={16} />
                                   Delete

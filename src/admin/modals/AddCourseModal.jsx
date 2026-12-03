@@ -504,7 +504,7 @@ export default function AddCourseModal({ isOpen, onClose }) {
                         type="button"
                         onClick={onClose}
                         disabled={submitting}
-                        className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+                        className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
                     >
                         Cancel
                     </button>

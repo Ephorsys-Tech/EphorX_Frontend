@@ -24,7 +24,7 @@ const formatPrice = value => {
 }
 
 // Course image with a clean fallback if missing or broken
-function CourseImage ({ src, alt }) {
+function CourseImage({ src, alt }) {
   const [failed, setFailed] = useState(false)
 
   if (src && !failed) {
@@ -47,7 +47,7 @@ function CourseImage ({ src, alt }) {
   )
 }
 
-function CardSkeleton () {
+function CardSkeleton() {
   return (
     <div className='animate-pulse overflow-hidden rounded-xl border border-slate-200 bg-white'>
       <div className='aspect-video bg-slate-100' />
@@ -90,15 +90,21 @@ const Courses = () => {
         const categoryList = Array.isArray(categoryResponse)
           ? categoryResponse
           : categoryResponse?.categories ??
-            categoryResponse?.data?.categories ??
-            categoryResponse?.data ??
-            []
+          categoryResponse?.data?.categories ??
+          categoryResponse?.data ??
+          []
 
-        const response = await courseApi.getAll()
+        const response = await courseApi.getActiveCourses()
 
         const courses = Array.isArray(response)
           ? response
-          : response?.courses ?? response?.data?.courses ?? []
+          : Array.isArray(response?.courses)
+            ? response.courses
+            : Array.isArray(response?.data?.courses)
+              ? response.data.courses
+              : Array.isArray(response?.data)
+                ? response.data
+                : []
 
         const coursesWithCategory = courses.map(course => {
           const matchedCategory = categoryList.find(
@@ -136,8 +142,8 @@ const Courses = () => {
       : fetchedCourses.filter(course => course.categoryName === activeCategory)
 
   const openCourseDetails = (course) => {
-  navigate(`/course-details/${course._id}`);
-};
+    navigate(`/course-details/${course._id}`);
+  };
 
   const handleSyllabusSubmit = async e => {
     e.preventDefault()
@@ -186,8 +192,8 @@ const Courses = () => {
 
       setSyllabusError(
         error.response?.data?.message ||
-          error.message ||
-          'Something went wrong. Please try again.'
+        error.message ||
+        'Something went wrong. Please try again.'
       )
     } finally {
       setSyllabusLoading(false)
@@ -203,7 +209,7 @@ const Courses = () => {
   return (
     <section
       id='courses'
-      className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-16 pt-8 sm:pt-10'
+      className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-16 pt-15 sm:pt-15 md:pt-20'
     >
       {/* Background design */}
       <div
@@ -241,9 +247,8 @@ const Courses = () => {
               role='tab'
               aria-selected={activeCategory === category}
               onClick={() => setActiveCategory(category)}
-              className={` cursor-pointer ${pillBase} ${
-                activeCategory === category ? pillActive : pillIdle
-              }`}
+              className={` cursor-pointer ${pillBase} ${activeCategory === category ? pillActive : pillIdle
+                }`}
             >
               {category}
             </button>

@@ -53,7 +53,7 @@ const VSyllabusLead = () => {
                     <button
                         type="button"
                         onClick={() => navigate("/admin/syllabus-lead")}
-                        className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                        className="mb-2 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
                     >
                         <ArrowLeft size={17} />
                         Back to Syllabus Leads

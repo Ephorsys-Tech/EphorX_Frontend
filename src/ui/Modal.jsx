@@ -35,7 +35,7 @@ export default function Modal({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5"
+          className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-3 sm:p-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -62,7 +62,7 @@ export default function Modal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
+                  className="rounded-lg cursor-pointer p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
                 >
                   <X size={20} />
                 </button>

@@ -113,7 +113,7 @@ const EditEnrollmentModal = ({
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50 cursor-pointer"
                     >
                         <X size={20} />
                     </button>
@@ -221,7 +221,7 @@ const EditEnrollmentModal = ({
                             type="button"
                             onClick={onClose}
                             disabled={loading}
-                            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                            className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
                         >
                             Cancel
                         </button>

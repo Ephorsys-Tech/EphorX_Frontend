@@ -101,7 +101,7 @@ const EditSyllabusLead = () => {
             <button
                 type="button"
                 onClick={() => navigate(`/admin/view-lead/${id}`)}
-                className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                className="mb-2 inline-flex items-center gap-2 cursor-pointer text-sm font-medium text-gray-600 transition hover:text-indigo-600"
             >
                 <ArrowLeft size={17} />
                 Back to Lead Details
@@ -172,7 +172,7 @@ const EditSyllabusLead = () => {
           <button
             type="button"
             onClick={() => navigate(`/admin/view-lead/${id}`)}
-            className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+            className="px-5 py-2.5 rounded-lg border border-gray-300 cursor-pointer text-gray-700 hover:bg-gray-50"
           >
             Cancel
           </button>

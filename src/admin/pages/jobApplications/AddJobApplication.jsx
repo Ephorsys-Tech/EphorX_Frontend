@@ -176,7 +176,7 @@ export default function AddJobApplication () {
       <button
         type='button'
         onClick={() => navigate('/admin/apply-jobs')}
-        className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600'
+        className='inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-600 cursor-pointer'
       >
         <ArrowLeft size={18} />
         Back to Applications
@@ -205,6 +205,7 @@ export default function AddJobApplication () {
               type='button'
               onClick={() => setError('')}
               aria-label='Dismiss error'
+              className='cursor-pointer'
             >
               <X size={17} />
             </button>
@@ -390,7 +391,7 @@ export default function AddJobApplication () {
               <button
                 type='button'
                 onClick={() => setResume(null)}
-                className='ml-3 text-sm font-medium text-red-600 hover:text-red-700'
+                className='ml-3 text-sm font-medium text-red-600 hover:text-red-700 cursor-pointer'
               >
                 Remove
               </button>
@@ -403,7 +404,7 @@ export default function AddJobApplication () {
           <button
             type='button'
             onClick={() => navigate('/admin/job-applications')}
-            className='rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50'
+            className='rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium cursor-pointer text-gray-700 hover:bg-gray-50'
           >
             Cancel
           </button>

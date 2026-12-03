@@ -124,7 +124,7 @@ const EditDemoSession = () => {
                 <button
                     type="button"
                     onClick={() => navigate("/admin/book-demo")}
-                    className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                    className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
                 >
                     <ArrowLeft size={17} />
                     Back to Demo Sessions
@@ -274,7 +274,7 @@ const EditDemoSession = () => {
                     <button
                         type="button"
                         onClick={() => navigate("/admin/book-demo")}
-                        className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        className="rounded-lg cursor-pointer border border-gray-300 px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
                     >
                         Cancel
                     </button>

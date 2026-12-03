@@ -113,7 +113,7 @@ export default function BookedDemoSessions({
                 <button
                   type="button"
                   onClick={() => handleViewBooking(booking)}
-                  className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700"
+                  className="shrink-0 cursor-pointer rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-bold text-white transition hover:bg-blue-700"
                 >
                   View
                 </button>

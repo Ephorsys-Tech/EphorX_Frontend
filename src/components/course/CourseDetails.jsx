@@ -55,7 +55,7 @@ function CourseImage({ src, alt }) {
 
 function Detail({ icon: Icon, label, value }) {
   return (
-    <div className="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
+    <div className="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 ">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
         <Icon size={18} />
       </div>
@@ -107,6 +107,13 @@ export default function CourseDetails() {
 
         if (!selectedCourse || typeof selectedCourse !== "object") {
           throw new Error("Course not found.");
+        }
+        // Do not display inactive courses on the public website
+        if (selectedCourse.isActive !== true) {
+          if (isMounted) {
+            setCourse(null);
+          }
+          return;
         }
         if (isMounted) {
           setCourse({
@@ -218,7 +225,7 @@ export default function CourseDetails() {
   }
 
   return (
-    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-8 sm:pt-10">
+    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-12 sm:pt-12 md:pt-16">
       {/* Background design */}
       <div
         aria-hidden="true"
@@ -327,7 +334,7 @@ export default function CourseDetails() {
               <button
                 type="button"
                 onClick={() => setSelectedSyllabusCourse(course)}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-blue-700 px-6 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-blue-700 px-6 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer"
               >
                 View syllabus
                 <ArrowRight size={16} />
@@ -380,7 +387,7 @@ export default function CourseDetails() {
               <button
                 type="button"
                 onClick={() => setSelectedEnrollment(course)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Enroll now
                 <ArrowRight size={16} />
@@ -389,7 +396,7 @@ export default function CourseDetails() {
               {/* Enquire */}
               <Link
                 to="/contact"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-700 hover:text-blue-700"
+                className="cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-700 hover:text-blue-700"
               >
                 Enquire now
               </Link>

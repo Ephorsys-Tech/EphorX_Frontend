@@ -97,7 +97,7 @@ const SlideIndicators = ({ activeSlide, onChange }) => (
         aria-label={`Show slide ${index + 1}`}
         aria-pressed={activeSlide === index}
         onClick={() => onChange(index)}
-        className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === index
+        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeSlide === index
             ? 'w-8 bg-blue-700'
             : 'w-3 bg-blue-200 hover:bg-blue-400'
           }`}

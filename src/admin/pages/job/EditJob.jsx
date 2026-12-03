@@ -245,7 +245,7 @@ export default function EditJob() {
           <button
             type="button"
             onClick={() => navigate("/admin/jobs")}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+            className="mt-5 cursor-pointer inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
           >
             <ArrowLeft size={17} />
             Back to Jobs
@@ -265,7 +265,7 @@ export default function EditJob() {
       <button
         type="button"
         onClick={() => navigate("/admin/jobs")}
-        className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+        className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
       >
         <ArrowLeft size={17} />
         Back to Jobs
@@ -290,7 +290,7 @@ export default function EditJob() {
               type="button"
               onClick={() => setError("")}
               aria-label="Close error"
-              className="text-red-500 hover:text-red-700"
+              className="text-red-500 cursor-pointer hover:text-red-700"
             >
               <X size={18} />
             </button>
@@ -425,7 +425,7 @@ export default function EditJob() {
               <button
                 type="button"
                 onClick={addResponsibility}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-100"
               >
                 <Plus size={17} />
                 Add Responsibility
@@ -453,7 +453,7 @@ export default function EditJob() {
                     type="button"
                     onClick={() => removeResponsibility(index)}
                     disabled={formData.responsibilities.length === 1}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-40"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 disabled:opacity-40"
                     aria-label={`Remove responsibility ${index + 1}`}
                   >
                     <Trash2 size={17} />
@@ -521,7 +521,7 @@ export default function EditJob() {
               type="button"
               onClick={() => navigate("/admin/jobs")}
               disabled={saving}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
             >
               <X size={17} />
               Cancel
@@ -530,7 +530,7 @@ export default function EditJob() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60"
             >
               {saving ? (
                 <>

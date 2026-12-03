@@ -97,7 +97,7 @@ const ViewDemoSession = () => {
 
                 <button
                     onClick={() => navigate("/admin/demo-sessions")}
-                    className="mt-4 flex items-center gap-2 text-sm font-medium text-blue-600"
+                    className="mt-4 cursor-pointer flex items-center gap-2 text-sm font-medium text-blue-600"
                 >
                     <ArrowLeft size={17} />
                     Back to Demo Sessions
@@ -118,7 +118,7 @@ const ViewDemoSession = () => {
                  <button
                      type="button"
                      onClick={() => navigate("/admin/book-demo")}
-                     className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                     className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
                  >
                      <ArrowLeft size={17} />
                      Back to Demo Sessions
@@ -138,7 +138,7 @@ const ViewDemoSession = () => {
                  onClick={() =>
                      navigate(`/admin/edit-demo/${booking._id}`)
                  }
-                 className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                 className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
              >
                  <Pencil size={17} />
                  Edit Demo Request

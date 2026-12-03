@@ -234,7 +234,7 @@ const JobApplicationForm = ({ job, onSubmit }) => {
         <button
           type='submit'
           disabled={loading}
-          className='w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
+          className='w-full cursor-pointer rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
         >
           {loading ? 'Submitting...' : 'Submit application'}
         </button>

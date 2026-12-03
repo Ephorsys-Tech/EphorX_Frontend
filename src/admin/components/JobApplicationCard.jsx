@@ -59,7 +59,7 @@ export default function JobApplicationCard({
           <button
             type="button"
             onClick={() => onView(application)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-2 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg cursor-pointer border border-gray-300 px-2 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
           >
             <Eye size={16} />
             View
@@ -68,7 +68,7 @@ export default function JobApplicationCard({
           <button
             type="button"
             onClick={() => onEdit(application)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2 py-2.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+            className="inline-flex items-center justify-center gap-1.5 cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-2 py-2.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
           >
             <Edit size={16} />
             Edit
@@ -78,7 +78,7 @@ export default function JobApplicationCard({
             type="button"
             onClick={() => onDelete(application)}
             aria-label={`Delete application from ${application?.fullName || "candidate"}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-100"
+            className="inline-flex items-center justify-center gap-1.5 cursor-pointer rounded-lg border border-red-200 bg-red-50 px-2 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-100"
           >
             <Trash2 size={16} />
             Delete

@@ -229,7 +229,7 @@ const SyllabusRequestModal = ({ course, onClose }) => {
           type='button'
           onClick={onClose}
           disabled={loading}
-          className='rounded-lg border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60'
+          className='rounded-lg border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer'
         >
           Cancel
         </button>
@@ -237,7 +237,7 @@ const SyllabusRequestModal = ({ course, onClose }) => {
         <button
           type='submit'
           disabled={loading}
-          className='inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
+          className='inline-flex items-center justify-center cursor-pointer gap-2 rounded-lg bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
         >
           {loading ? (
             <>

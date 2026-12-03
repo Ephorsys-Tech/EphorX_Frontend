@@ -220,7 +220,7 @@ export default function AddCourse() {
         <button
           type="button"
           onClick={() => navigate("/admin/course")}
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-indigo-600"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-indigo-600 cursor-pointer"
         >
           <ArrowLeft size={18} />
           Back to Courses
@@ -517,7 +517,7 @@ export default function AddCourse() {
               type="button"
               onClick={() => navigate("/admin/course")}
               disabled={submitting}
-              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               Cancel
             </button>

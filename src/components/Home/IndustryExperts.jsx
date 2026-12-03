@@ -177,7 +177,7 @@ export default function IndustryExperts ({
   }
 
   const arrowClass =
-    'absolute top-[72px] z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-md transition hover:border-blue-700 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-800 sm:flex lg:top-20'
+    'absolute cursor-pointer top-[72px] z-10 hidden h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-md transition hover:border-blue-700 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-800 sm:flex lg:top-20'
 
   return (
     <section

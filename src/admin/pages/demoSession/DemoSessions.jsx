@@ -235,7 +235,7 @@ const DemoSessions = () => {
               <button
                 type="button"
                 onClick={fetchDemoBookings}
-                className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+                className="mt-4 rounded-lg cursor-pointer bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
               >
                 Try Again
               </button>
@@ -285,7 +285,7 @@ const DemoSessions = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/admin/add-demo")}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+                  className="mt-5 cursor-pointer inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
                 >
                   <Plus size={17} />
                   Add Demo Sessions
@@ -331,7 +331,7 @@ const DemoSessions = () => {
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="flex-1 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex-1 cursor-pointer rounded-lg bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {deleting ? "Deleting..." : "Delete"}
               </button>

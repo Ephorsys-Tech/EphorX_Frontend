@@ -19,7 +19,7 @@ export default function ResetSuccess({ onBackToLogin }) {
             <button
                 type="button"
                 onClick={onBackToLogin}
-                className={`${buttonClass} mt-7`}
+                className={`${buttonClass} mt-7 cursor-pointer`}
             >
                 Back to sign in <ArrowRight size={18} />
             </button>

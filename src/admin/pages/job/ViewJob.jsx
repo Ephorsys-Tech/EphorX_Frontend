@@ -86,7 +86,7 @@ export default function ViewJob() {
           <button
             type="button"
             onClick={() => navigate("/admin/jobs")}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+            className="mt-5 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
           >
             <ArrowLeft size={17} />
             Back to Jobs
@@ -106,7 +106,7 @@ export default function ViewJob() {
           <button
             type="button"
             onClick={() => navigate("/admin/jobs")}
-            className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+            className="mb-2 inline-flex items-center cursor-pointer gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
           >
             <ArrowLeft size={17} />
             Back to Jobs
@@ -125,7 +125,7 @@ export default function ViewJob() {
             <button
               type="button"
               onClick={() => navigate(`/admin/edit-job/${job._id}`)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
               <Edit size={17} />
               Edit Job
@@ -300,7 +300,7 @@ export default function ViewJob() {
           <button
             type="button"
             onClick={() => navigate(`/admin/edit-job/${job._id}`)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
           >
             <Edit size={17} />
             Edit This Job

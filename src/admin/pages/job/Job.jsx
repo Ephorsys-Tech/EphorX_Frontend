@@ -179,7 +179,7 @@ export default function Job() {
             <button
               type="button"
               onClick={() => setError("")}
-              className="text-red-500 transition hover:text-red-700"
+              className="text-red-500 transition hover:text-red-700 cursor-pointer"
               aria-label="Close error message"
             >
               <X size={18} />
@@ -210,7 +210,7 @@ export default function Job() {
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-gray-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer transition hover:text-gray-700"
                   aria-label="Clear search"
                 >
                   <X size={17} />
@@ -281,7 +281,7 @@ export default function Job() {
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="mt-5 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                  className="mt-5 rounded-lg border border-gray-300 px-4 cursor-pointer py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
                 >
                   Clear Search
                 </button>
@@ -289,7 +289,7 @@ export default function Job() {
                 <button
                   type="button"
                   onClick={() => navigate("/admin/add-job")}
-                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg cursor-pointer bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
                   <Plus size={17} />
                   Add New Job
@@ -333,7 +333,7 @@ export default function Job() {
                 type="button"
                 onClick={() => !deleting && setDeletingJob(null)}
                 disabled={deleting}
-                className="text-gray-400 transition hover:text-gray-600 disabled:opacity-50"
+                className="text-gray-400 transition hover:text-gray-600 cursor-pointer disabled:opacity-50"
                 aria-label="Close modal"
               >
                 <X size={20} />
@@ -358,7 +358,7 @@ export default function Job() {
                 type="button"
                 onClick={() => setDeletingJob(null)}
                 disabled={deleting}
-                className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg border border-gray-300 px-5 py-2.5 cursor-pointer text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -367,7 +367,7 @@ export default function Job() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {deleting ? (
                   <>

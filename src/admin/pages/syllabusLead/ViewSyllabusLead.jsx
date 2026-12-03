@@ -52,7 +52,7 @@ const ViewSyllabusLead = () => {
                     <button
                         type="button"
                         onClick={() => navigate("/admin/syllabus-lead")}
-                        className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
+                        className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-indigo-600"
                     >
                         <ArrowLeft size={17} />
                         Back to Syllabus Leads
@@ -71,7 +71,7 @@ const ViewSyllabusLead = () => {
                         {lead && (
                             <button
                                 onClick={() => navigate(`/admin/edit-lead/${id}`)}
-                                className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+                                className="flex items-center cursor-pointer justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
                             >
                                 <Pencil size={16} />
                                 Edit Lead

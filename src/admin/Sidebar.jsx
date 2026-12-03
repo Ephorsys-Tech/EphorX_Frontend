@@ -15,6 +15,7 @@ import {
   FileUser,
   University,
   Ad,
+  User,
 } from "lucide-react";
 
 import logo from '../assets/LogoLight.png'
@@ -73,6 +74,11 @@ const NAV_ITEMS = [
     path: "/admin/book-demo",
     label: "Demo Session",
     icon: ScreenShare,
+  },
+  {
+    path: "/admin/ambassador",
+    label: "College Ambassador",
+    icon: User,
   },
   {
     path: "/admin/syllabus-lead",

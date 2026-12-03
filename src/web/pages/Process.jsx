@@ -104,7 +104,7 @@ function StepCard ({ step, isHighlighted }) {
 
 function Process () {
   return (
-    <section className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-8 sm:pt-10'>
+    <section className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-15 sm:pt-15 lg:pt-20'>
       {/* Background design */}
       <div
         aria-hidden='true'

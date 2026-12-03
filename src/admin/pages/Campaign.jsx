@@ -311,7 +311,7 @@ const CampaignManagement = () => {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
               >
                 <X size={16} />
               </button>
@@ -436,7 +436,7 @@ const CampaignManagement = () => {
                                   : campaign._id
                               )
                             }
-                            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-black"
+                            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-black cursor-pointer"
                           >
                             <MoreVertical size={19} />
                           </button>
@@ -449,7 +449,7 @@ const CampaignManagement = () => {
                                   setSelectedCampaign(campaign);
                                   setMenuOpen(null);
                                 }}
-                                className="flex w-full items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50"
+                                className="flex w-full items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50 cursor-pointer"
                               >
                                 <Eye size={16} />
                                 View
@@ -458,7 +458,7 @@ const CampaignManagement = () => {
                               <button
                                 type="button"
                                 onClick={() => openEditModal(campaign)}
-                                className="flex w-full items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50"
+                                className="flex w-full items-center gap-3 px-3 py-2 text-sm hover:bg-gray-50 cursor-pointer"
                               >
                                 <Pencil size={16} />
                                 Edit
@@ -467,7 +467,7 @@ const CampaignManagement = () => {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(campaign._id)}
-                                className="flex w-full items-center gap-3 px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                                className="flex w-full items-center gap-3 px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
                               >
                                 <Trash2 size={16} />
                                 Delete
@@ -516,7 +516,7 @@ const CampaignManagement = () => {
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -651,7 +651,7 @@ const CampaignManagement = () => {
                   type="button"
                   onClick={closeModal}
                   disabled={saving}
-                  className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                  className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -659,7 +659,7 @@ const CampaignManagement = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-lg bg-[#2563ff] px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-lg bg-[#2563ff] px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
                   {saving
                     ? "Saving..."
@@ -683,7 +683,7 @@ const CampaignManagement = () => {
               <button
                 type="button"
                 onClick={() => setSelectedCampaign(null)}
-                className="rounded-lg p-2 hover:bg-gray-100"
+                className="rounded-lg p-2 hover:bg-gray-100 cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -727,7 +727,7 @@ const CampaignManagement = () => {
             <button
               type="button"
               onClick={() => setSelectedCampaign(null)}
-              className="mt-6 w-full rounded-lg bg-[#2563ff] py-3 text-sm font-semibold text-white hover:bg-blue-500"
+              className="mt-6 w-full rounded-lg bg-[#2563ff] py-3 text-sm font-semibold text-white hover:bg-blue-500 cursor-pointer"
             >
               Close
             </button>

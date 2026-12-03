@@ -48,7 +48,7 @@ const EnrollmentCard = ({
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600"
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
           >
             <MoreVertical size={21} />
           </button>
@@ -64,7 +64,7 @@ const EnrollmentCard = ({
 
                 <button
                   onClick={() => handleAction(onView)}
-                  className="flex w-full items-center gap-3 px-3 py-1.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600"
+                  className="flex w-full items-center gap-3 px-3 py-1.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
                 >
                   <Eye size={16} />
                   View
@@ -72,7 +72,7 @@ const EnrollmentCard = ({
 
                 <button
                   onClick={() => handleAction(onEdit)}
-                  className="flex w-full items-center gap-3 px-3  text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600"
+                  className="flex w-full items-center gap-3 px-3  text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
                 >
                   <Pencil size={16} />
                   Edit
@@ -80,7 +80,7 @@ const EnrollmentCard = ({
 
                 <button
                   onClick={() => handleAction(onDelete)}
-                  className="flex w-full items-center gap-3 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
+                  className="flex w-full items-center gap-3 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 cursor-pointer"
                 >
                   <Trash2 size={16} />
                   Delete

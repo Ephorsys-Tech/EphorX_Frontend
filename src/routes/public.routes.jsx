@@ -13,6 +13,7 @@ import PrivacyPolicy from '../components/legalPages/PrivacyPolicy'
 import TermsConditions from '../components/legalPages/TermsConditions'
 import Gallery from '../web/pages/Gallery'
 import WebinarView from '../components/Home/WebinarView'
+import BecomeCoordinatorDetails from '../components/Home/BecomeCoordinatorDetails'
 const PublicRoutes = (
   <Route path='/' element={<MainLayout />}>
     <Route index element={<HomePage />} />
@@ -29,6 +30,7 @@ const PublicRoutes = (
 <Route path="/terms" element={<TermsConditions />} />
 
     <Route  path="/course-details/:id" element={<CourseDetails />} />
+    <Route path='/become-coordinator' element={<BecomeCoordinatorDetails/>}/>
     <Route path='*' element={<NotFound />} />
   </Route>
 )

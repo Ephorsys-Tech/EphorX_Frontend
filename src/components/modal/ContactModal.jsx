@@ -109,7 +109,7 @@ const ContactModal = ({ onClose, onSubmit }) => {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-600"
+          className="mt-6 cursor-pointer rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-600"
         >
           Close
         </button>

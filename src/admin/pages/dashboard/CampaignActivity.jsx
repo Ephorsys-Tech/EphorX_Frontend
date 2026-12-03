@@ -23,7 +23,7 @@ export default function CampaignActivity({
           <button
             type="button"
             onClick={onCampaignAction}
-            className="mt-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-indigo-800 transition hover:-translate-y-0.5"
+            className="mt-4 cursor-pointer flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-indigo-800 transition hover:-translate-y-0.5"
           >
             {hasCampaigns ? "View Campaign" : "Create Campaign"}
             <ArrowRight size={14} />

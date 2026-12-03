@@ -23,6 +23,7 @@ const initialForm = {
     Originalprice: "",
     discountPrice: "",
     duration: "",
+    isActive: false,
     courseImage: null,
     syllabusPdf: null,
 };
@@ -142,6 +143,7 @@ export default function EditCourseModal({
                     Originalprice: course.Originalprice ?? "",
                     discountPrice: course.discountPrice ?? "",
                     duration: course.duration ?? "",
+                    isActive: course.isActive ?? false,
                     courseImage: null,
                     syllabusPdf: null,
                 });
@@ -344,6 +346,7 @@ export default function EditCourseModal({
             );
 
             formData.append("duration", form.duration.trim());
+            formData.append("isActive", String(form.isActive));
 
             if (form.courseImage) {
                 formData.append("image", form.courseImage);
@@ -517,6 +520,32 @@ export default function EditCourseModal({
                             </select>
                         </div>
 
+                        {/* Course Status */}
+                        <div>
+                            <label
+                                htmlFor="edit-status"
+                                className="mb-2 block text-sm font-semibold text-slate-700"
+                            >
+                                Course Status *
+                            </label>
+
+                            <select
+                                id="edit-status"
+                                name="isActive"
+                                value={String(form.isActive)}
+                                onChange={(event) =>
+                                    setForm((previous) => ({
+                                        ...previous,
+                                        isActive: event.target.value === "true",
+                                    }))
+                                }
+                                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                            >
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+
                         {/* Pricing */}
                         <div className="rounded-xl border border-slate-200 p-5">
                             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-slate-900">
@@ -651,7 +680,7 @@ export default function EditCourseModal({
                                     <button
                                         type="button"
                                         onClick={removeImage}
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600 cursor-pointer"
                                     >
                                         <X size={14} />
                                         Remove selected replacement
@@ -696,7 +725,7 @@ export default function EditCourseModal({
                                     <button
                                         type="button"
                                         onClick={removeSyllabus}
-                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600"
+                                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-red-600 cursor-pointer"
                                     >
                                         <X size={14} />
                                         Remove selected replacement
@@ -712,7 +741,7 @@ export default function EditCourseModal({
                                 type="button"
                                 onClick={onClose}
                                 disabled={saving}
-                                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+                                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
                             >
                                 Cancel
                             </button>

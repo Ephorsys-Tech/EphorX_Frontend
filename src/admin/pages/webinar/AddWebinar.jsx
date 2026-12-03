@@ -231,6 +231,7 @@ const AddWebinar = () => {
             type="button"
             onClick={() => setError("")}
             aria-label="Dismiss error"
+            className="cursor-pointer"
           >
             <X size={17} />
           </button>

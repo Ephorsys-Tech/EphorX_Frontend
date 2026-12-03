@@ -162,16 +162,16 @@ export default function ViewCourse() {
 
         imageUrl: getFileUrl(
           fetchedCourse.imageUrl ||
-            fetchedCourse.courseImage ||
-            fetchedCourse.image ||
-            fetchedCourse.imageURL
+          fetchedCourse.courseImage ||
+          fetchedCourse.image ||
+          fetchedCourse.imageURL
         ),
 
         syllabusUrl: getFileUrl(
           fetchedCourse.syllabusUrl ||
-            fetchedCourse.syllabusPdf ||
-            fetchedCourse.syllabus ||
-            fetchedCourse.syllabusURL
+          fetchedCourse.syllabusPdf ||
+          fetchedCourse.syllabus ||
+          fetchedCourse.syllabusURL
         ),
       });
 
@@ -188,8 +188,8 @@ export default function ViewCourse() {
       setCourse(null);
       setError(
         err?.response?.data?.message ||
-          err?.message ||
-          "Failed to load course details."
+        err?.message ||
+        "Failed to load course details."
       );
     } finally {
       setLoading(false);
@@ -272,7 +272,7 @@ export default function ViewCourse() {
           <button
             type="button"
             onClick={backToCourses}
-            className="mb-2 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="mb-2 cursor-pointer inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
             <ArrowLeft size={17} />
             Back to Courses
@@ -292,7 +292,7 @@ export default function ViewCourse() {
         <button
           type="button"
           onClick={backToCourses}
-          className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
+          className="mb-2 cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-blue-600"
         >
           <ArrowLeft size={18} />
           Back to Courses
@@ -313,7 +313,7 @@ export default function ViewCourse() {
           <button
             type="button"
             onClick={editCourse}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center cursor-pointer justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
           >
             <Pencil size={17} />
             Edit Course
@@ -356,9 +356,25 @@ export default function ViewCourse() {
                 {categoryName}
               </span>
 
-              <h2 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
-                {course.title || "Untitled Course"}
-              </h2>
+              <div className="mt-4 flex flex-wrap items-center justify-between">
+                <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+                  {course.title || "Untitled Course"}
+                </h2>
+
+                {/* Course Status */}
+                <span
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${course.isActive
+                      ? "bg-green-100 text-green-700"
+                      : "bg-red-100 text-red-700"
+                    }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${course.isActive ? "bg-green-600" : "bg-red-600"
+                      }`}
+                  />
+                  {course.isActive ? "Active" : "Inactive"}
+                </span>
+              </div>
 
               {course.type && (
                 <p className="mt-3 text-sm text-slate-500">
@@ -390,8 +406,8 @@ export default function ViewCourse() {
                   )
                     ? "date unavailable"
                     : new Date(
-                        course.createdAt
-                      ).toLocaleDateString()}
+                      course.createdAt
+                    ).toLocaleDateString()}
                 </p>
               )}
             </div>
@@ -490,7 +506,7 @@ export default function ViewCourse() {
                   <button
                     type="button"
                     onClick={editCourse}
-                    className="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="mt-4 cursor-pointer text-sm font-semibold text-indigo-600 hover:text-indigo-700"
                   >
                     Upload Syllabus
                   </button>
@@ -503,7 +519,7 @@ export default function ViewCourse() {
               <button
                 type="button"
                 onClick={backToCourses}
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                className="rounded-xl cursor-pointer border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
               >
                 Back to Courses
               </button>
@@ -511,7 +527,7 @@ export default function ViewCourse() {
               <button
                 type="button"
                 onClick={editCourse}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
               >
                 <Pencil size={17} />
                 Edit Course

@@ -277,7 +277,7 @@ const CourseEnrollModal = ({ course, onClose, onSubmit }) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition duration-200 hover:border-gray-300 hover:bg-gray-50 sm:w-auto"
+              className="cursor-pointer rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition duration-200 hover:border-gray-300 hover:bg-gray-50 sm:w-auto"
             >
               Cancel
             </button>
@@ -291,7 +291,7 @@ const CourseEnrollModal = ({ course, onClose, onSubmit }) => {
 
               <ArrowRight
                 size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
+                className="cursor-pointer transition-transform duration-300 group-hover:translate-x-1"
               />
             </button>
           </div>
