@@ -73,6 +73,15 @@ export const courseApi = {
     }
   },
 
+  getActiveCourses: async () => {
+  try {
+    const response = await courseRequest.get("/getActiveCourses");
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+},
+
   // POST: Create a course.
   create: async (formData) => {
     try {
@@ -90,6 +99,28 @@ export const courseApi = {
       handleError(error);
     }
   },
+
+
+  // PATCH: Update course active/inactive status.
+updateStatus: async (id, isActive) => {
+  try {
+    if (!id) {
+      throw new Error("Course ID is required.");
+    }
+
+    const formData = new FormData();
+    formData.append("isActive", String(isActive));
+
+    const response = await courseRequest.patch(
+      `/update-course/${encodeURIComponent(id)}`,
+      formData
+    );
+
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
+},
 
   // PATCH: Update an existing course.
   update: async (id, formData) => {

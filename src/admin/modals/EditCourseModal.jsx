@@ -23,6 +23,7 @@ const initialForm = {
     Originalprice: "",
     discountPrice: "",
     duration: "",
+    isActive: false,
     courseImage: null,
     syllabusPdf: null,
 };
@@ -142,6 +143,7 @@ export default function EditCourseModal({
                     Originalprice: course.Originalprice ?? "",
                     discountPrice: course.discountPrice ?? "",
                     duration: course.duration ?? "",
+                    isActive: course.isActive ?? false,
                     courseImage: null,
                     syllabusPdf: null,
                 });
@@ -344,6 +346,7 @@ export default function EditCourseModal({
             );
 
             formData.append("duration", form.duration.trim());
+            formData.append("isActive", String(form.isActive));
 
             if (form.courseImage) {
                 formData.append("image", form.courseImage);
@@ -514,6 +517,32 @@ export default function EditCourseModal({
                                 <option value="online">Online</option>
                                 <option value="offline">Offline</option>
                                 <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+
+                        {/* Course Status */}
+                        <div>
+                            <label
+                                htmlFor="edit-status"
+                                className="mb-2 block text-sm font-semibold text-slate-700"
+                            >
+                                Course Status *
+                            </label>
+
+                            <select
+                                id="edit-status"
+                                name="isActive"
+                                value={String(form.isActive)}
+                                onChange={(event) =>
+                                    setForm((previous) => ({
+                                        ...previous,
+                                        isActive: event.target.value === "true",
+                                    }))
+                                }
+                                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                            >
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
                             </select>
                         </div>
 

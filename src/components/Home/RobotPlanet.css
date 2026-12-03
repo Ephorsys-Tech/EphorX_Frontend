@@ -206,8 +206,8 @@
 
                 .aura-hint {
                     position: absolute;
-                    bottom: 5%;
-                    right: 8%;
+                    bottom: 3%;
+                    right: 9%;
                     z-index: 4;
                     color: #bfdbfe;
                     font-size: 10px;

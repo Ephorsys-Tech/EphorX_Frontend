@@ -551,7 +551,6 @@ export default function RobotPlanet() {
 
                 <div className="aura-bottom">
                     <strong>AI + HUMAN CREATIVITY</strong>
-                    <span className="online-dot">● ONLINE</span>
                 </div>
             </section>
 

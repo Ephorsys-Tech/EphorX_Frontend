@@ -108,6 +108,13 @@ export default function CourseDetails() {
         if (!selectedCourse || typeof selectedCourse !== "object") {
           throw new Error("Course not found.");
         }
+        // Do not display inactive courses on the public website
+        if (selectedCourse.isActive !== true) {
+          if (isMounted) {
+            setCourse(null);
+          }
+          return;
+        }
         if (isMounted) {
           setCourse({
             ...selectedCourse,

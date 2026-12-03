@@ -78,6 +78,8 @@ export default function Course() {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [selectedCourseId, setSelectedCourseId] = useState(null);
 
+  const [updatingStatusId, setUpdatingStatusId] = useState(null);
+
   // Fetch courses and categories
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -222,6 +224,32 @@ export default function Course() {
     setSelectedCourseId(null);
     fetchData();
   };
+
+  const handleStatusToggle = async (course) => {
+  const courseId = getId(course);
+  const newStatus = !course.isActive;
+
+  if (!courseId) return;
+
+  setUpdatingStatusId(courseId);
+  setError("");
+
+  try {
+    await courseApi.updateStatus(courseId, newStatus);
+
+    setCourses((currentCourses) =>
+      currentCourses.map((item) =>
+        getId(item) === courseId
+          ? { ...item, isActive: newStatus }
+          : item
+      )
+    );
+  } catch (err) {
+    setError(err.message || "Failed to update course status.");
+  } finally {
+    setUpdatingStatusId(null);
+  }
+};
 
   // Delete course
   const handleDelete = async () => {
@@ -430,10 +458,41 @@ export default function Course() {
                         {course.title || "Untitled Course"}
                       </h2>
 
+                      <div className="mt-3 flex items-center justify-between">
+  <span
+    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+      course.isActive
+        ? "bg-green-100 text-green-700"
+        : "bg-red-100 text-red-700"
+    }`}
+  >
+    {course.isActive ? "Active" : "Inactive"}
+  </span>
+
+  <button
+    type="button"
+    onClick={() => handleStatusToggle(course)}
+    disabled={updatingStatusId === getId(course)}
+    className={`rounded-lg px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+      course.isActive
+        ? "bg-red-50 text-red-600 hover:bg-red-100"
+        : "bg-green-50 text-green-700 hover:bg-green-100"
+    }`}
+  >
+    {updatingStatusId === getId(course)
+      ? "Updating..."
+      : course.isActive
+        ? "Deactivate"
+        : "Activate"}
+  </button>
+</div>
+
                       <p className="mt-2 min-h-10 line-clamp-2 text-sm leading-5 text-gray-500">
                         {course.description ||
                           "No description provided."}
                       </p>
+
+                      
 
                       {/* Prices */}
                       <div className="mt-4">
