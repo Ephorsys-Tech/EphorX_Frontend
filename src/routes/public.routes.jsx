@@ -29,7 +29,7 @@ const PublicRoutes = (
     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 <Route path="/terms" element={<TermsConditions />} />
 
-    <Route  path="/course-details/:id" element={<CourseDetails />} />
+    <Route  path="/course-details/:slug" element={<CourseDetails />} />
     <Route path='/become-coordinator' element={<BecomeCoordinatorDetails/>}/>
     <Route path='*' element={<NotFound />} />
   </Route>

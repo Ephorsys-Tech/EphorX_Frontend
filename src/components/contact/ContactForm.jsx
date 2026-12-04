@@ -253,7 +253,7 @@ const ContactForm = () => {
                   name='course'
                   value={formData.course ?? ''}
                   onChange={handleChange}
-                  placeholder='Which course are you interested in? (optional)'
+                  placeholder='Which course are you interested in?'
                   maxLength={150}
                   className={inputClass}
                 />

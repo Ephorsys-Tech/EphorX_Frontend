@@ -142,7 +142,7 @@ const Courses = () => {
       : fetchedCourses.filter(course => course.categoryName === activeCategory)
 
   const openCourseDetails = (course) => {
-    navigate(`/course-details/${course._id}`);
+    navigate(`/course-details/${course.slug}`);
   };
 
   const handleSyllabusSubmit = async e => {
