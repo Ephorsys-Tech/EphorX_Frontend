@@ -408,7 +408,11 @@ const Courses = () => {
       </Modal>
 
       <CollegeTieUp />
+
+      <div className='mb-10 mt-3'>
       <ReferralBanner/>
+      </div>
+
       <InternSection />
     </section>
   )

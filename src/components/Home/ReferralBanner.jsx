@@ -68,7 +68,7 @@ const ReferralBanner = () => {
 
   return (
 
-    <section className="relative isolate mx-3 mt-18 mb-10 w-auto min-h-95 overflow-hidden rounded-4xl bg-[#031B4F] px-4 py-5 sm:mx-5 sm:px-6 md:mx-8 md:px-10 lg:mx-12 lg:min-h-90 lg:px-12 xl:mx-auto xl:max-w-350 xl:min-h-92.5 xl:px-15">
+    <section className="relative isolate mx-3  w-auto min-h-95 overflow-hidden rounded-4xl bg-[#031B4F] px-4 py-5 sm:mx-5 sm:px-6 md:mx-8 md:px-10 lg:mx-12 lg:min-h-90 lg:px-12 xl:mx-auto xl:max-w-350 xl:min-h-92.5 xl:px-15">
 
       {/* MAIN BACKGROUND */}
       <div className="absolute inset-0 -z-10 bg-linear-to-br from-[#03143D] via-[#032A78] to-[#005BEA]" />

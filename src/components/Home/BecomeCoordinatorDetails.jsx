@@ -18,6 +18,8 @@ import handshake from "../../assets/handshake.jpg";
 import { ambassadorApi } from "../../admin/api/ambassadorApi.js";
 import ReferralBanner from "./ReferralBanner.jsx";
 import AchievementSection from "./Achievements.jsx";
+import InternSection from "./InternSection.jsx";
+import CollegeTieUp from "./CollegeTieUp.jsx";
 
 const benefits = [
   {
@@ -114,36 +116,11 @@ export default function BecomeCoordinator() {
 
   return (
     <main className="min-h-screen bg-slate-50">
+      <div className="mt-25 mb-8">
+        <ReferralBanner />
+      </div>
 
-      {/* Hero Section */}
-      {/* <section className="relative overflow-hidden text-white">
-        <img
-          src={handshake}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
-        <div className="absolute inset-0 bg-blue-950/60" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm">
-            <GraduationCap size={18} />
-            College Ambassador Program
-          </div>
-
-          <h1 className="mt-5 text-3xl font-bold tracking-tight md:text-5xl">
-            Become a College Ambassador
-          </h1>
-
-          <p className="mt-4 max-w-2xl text-base leading-7 text-blue-100 md:text-lg">
-            Join our learning community and help students discover
-            courses, access educational resources, and explore
-            new opportunities.
-          </p>
-        </div>
-      </section> */}
-            <ReferralBanner/>
-      <AchievementSection/>
+      <AchievementSection />
 
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-10 md:py-14">
         <div className="grid items-start gap-8 lg:grid-cols-5">
@@ -417,6 +394,8 @@ export default function BecomeCoordinator() {
           </section>
         </div>
       </div>
+      <CollegeTieUp/>
+      <InternSection/>
     </main>
   );
 }
