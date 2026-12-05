@@ -10,6 +10,7 @@ import SyllabusRequestModal from '../../components/modal/SyllabusRequestModal.js
 import { createSyllabusLead } from '../../admin/api/syllabusLeadApi.js'
 import CollegeTieUp from '../../components/Home/CollegeTieUp.jsx'
 import InternSection from '../../components/Home/InternSection.jsx'
+import ReferralBanner from '../../components/Home/ReferralBanner.jsx'
 
 const getDiscountPercent = course => {
   const original = Number(course?.Originalprice)
@@ -407,6 +408,7 @@ const Courses = () => {
       </Modal>
 
       <CollegeTieUp />
+      <ReferralBanner/>
       <InternSection />
     </section>
   )

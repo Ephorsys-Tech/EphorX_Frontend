@@ -16,6 +16,8 @@ import {
 
 import handshake from "../../assets/handshake.jpg";
 import { ambassadorApi } from "../../admin/api/ambassadorApi.js";
+import ReferralBanner from "./ReferralBanner.jsx";
+import AchievementSection from "./Achievements.jsx";
 
 const benefits = [
   {
@@ -114,7 +116,7 @@ export default function BecomeCoordinator() {
     <main className="min-h-screen bg-slate-50">
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden text-white">
+      {/* <section className="relative overflow-hidden text-white">
         <img
           src={handshake}
           alt=""
@@ -139,7 +141,9 @@ export default function BecomeCoordinator() {
             new opportunities.
           </p>
         </div>
-      </section>
+      </section> */}
+            <ReferralBanner/>
+      <AchievementSection/>
 
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-10 md:py-14">
         <div className="grid items-start gap-8 lg:grid-cols-5">

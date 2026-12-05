@@ -12,6 +12,8 @@ import {
   MonitorPlay,
 } from "lucide-react";
 
+import InternSection from "../Home/InternSection.jsx"
+
 import Modal from "../../ui/Modal";
 import CourseEnrollModal from "../modal/CourseEnrollModal";
 import SyllabusRequestModal from "../modal/SyllabusRequestModal";
@@ -224,7 +226,7 @@ useEffect(() => {
   }
 
   return (
-    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-12 sm:pt-12 md:pt-16">
+    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white  pt-12 sm:pt-12 md:pt-16">
       {/* Background design */}
       <div
         aria-hidden="true"
@@ -407,13 +409,15 @@ useEffect(() => {
           </aside>
         </motion.div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 text-center mb-10">
           <Link to="/Courses" className={backLink}>
             Explore more courses
             <ArrowRight size={15} />
           </Link>
         </div>
       </div>
+
+      <InternSection/>
 
       {/* Enrollment modal */}
       <Modal

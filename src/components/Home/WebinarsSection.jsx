@@ -174,11 +174,11 @@ export default function WebinarsSection({
             <Video className="mx-auto mb-3 text-blue-700" size={28} />
 
             <p className="font-semibold text-slate-900">
-              No webinars available yet
+              Webinars coming soon
             </p>
 
             <p className="mt-1 text-sm text-slate-600">
-              Check back soon for upcoming sessions.
+              Check back for upcoming sessions.
             </p>
           </div>
         )}
