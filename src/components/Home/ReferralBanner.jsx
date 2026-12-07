@@ -13,7 +13,7 @@ import {
 import { FaFacebook, FaWhatsapp } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-import EphorxReferrence from "../../assets/EphorxReferrence.png";
+import EphorxReferrence from "../../assets/EphorXReferrence.png";
 
 const ReferralBanner = () => {
   const [copied, setCopied] = useState(false);
