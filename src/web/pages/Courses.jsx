@@ -10,6 +10,7 @@ import SyllabusRequestModal from '../../components/modal/SyllabusRequestModal.js
 import { createSyllabusLead } from '../../admin/api/syllabusLeadApi.js'
 import CollegeTieUp from '../../components/Home/CollegeTieUp.jsx'
 import InternSection from '../../components/Home/InternSection.jsx'
+import ReferralBanner from '../../components/Home/ReferralBanner.jsx'
 
 const getDiscountPercent = course => {
   const original = Number(course?.Originalprice)
@@ -142,7 +143,7 @@ const Courses = () => {
       : fetchedCourses.filter(course => course.categoryName === activeCategory)
 
   const openCourseDetails = (course) => {
-    navigate(`/course-details/${course._id}`);
+    navigate(`/course-details/${course.slug}`);
   };
 
   const handleSyllabusSubmit = async e => {
@@ -407,6 +408,11 @@ const Courses = () => {
       </Modal>
 
       <CollegeTieUp />
+
+      <div className='mb-10 mt-3'>
+      <ReferralBanner/>
+      </div>
+
       <InternSection />
     </section>
   )

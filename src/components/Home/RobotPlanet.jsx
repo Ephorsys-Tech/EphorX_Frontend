@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 import "./RobotPlanet.css";
+import {BugPlay, Code,Search, Sparkle, Star, Workflow, Zap } from "lucide-react";
 
 export default function RobotPlanet() {
     const mountRef = useRef(null);
@@ -469,7 +470,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">⌘</div>
+                            <div className="aura-icon"><Code size={15}/></div>
                             <div>
                                 <h3>Code Generation</h3>
                                 <p>Generate code and build components faster.</p>
@@ -477,7 +478,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">⌕</div>
+                            <div className="aura-icon"><Search size={15}/></div>
                             <div>
                                 <h3>Smart Debugging</h3>
                                 <p>Find errors and get intelligent solutions.</p>
@@ -485,7 +486,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">✦</div>
+                            <div className="aura-icon"><Star size={15}/></div>
                             <div>
                                 <h3>AI Code Assistance</h3>
                                 <p>Get coding suggestions, explanations and helpful solutions while developing.</p>
@@ -493,7 +494,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">◈</div>
+                            <div className="aura-icon"><Workflow size={15}/></div>
                             <div>
                                 <h3>Workflow Automation</h3>
                                 <p>Automate repetitive tasks and make your development workflow smoother.</p>
@@ -516,7 +517,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">◇</div>
+                            <div className="aura-icon"><BugPlay size={15}/></div>
                             <div>
                                 <h3>Automated Testing</h3>
                                 <p>Improve software quality with smart testing.</p>
@@ -524,7 +525,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">✦</div>
+                            <div className="aura-icon"><Sparkle size={15} /></div>
                             <div>
                                 <h3>AI Code Assistance</h3>
                                 <p>Get coding suggestions, explanations and helpful solutions while developing.</p>
@@ -532,7 +533,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">◈</div>
+                            <div className="aura-icon"><Workflow size={15}/></div>
                             <div>
                                 <h3>Workflow Automation</h3>
                                 <p>Automate repetitive tasks and make your development workflow smoother.</p>
@@ -540,7 +541,7 @@ export default function RobotPlanet() {
                         </div>
 
                         <div className="aura-feature">
-                            <div className="aura-icon">⚡</div>
+                            <div className="aura-icon"><Zap size={15}/></div>
                             <div>
                                 <h3>Productivity</h3>
                                 <p>Save time and focus on creative ideas.</p>

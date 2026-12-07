@@ -74,13 +74,30 @@ export const courseApi = {
   },
 
   getActiveCourses: async () => {
-  try {
-    const response = await courseRequest.get("/getActiveCourses");
-    return response.data;
-  } catch (error) {
-    handleError(error);
-  }
-},
+    try {
+      const response = await courseRequest.get("/getActiveCourses");
+      return response.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
+
+  // GET: Fetch one course by slug (public course details).
+  getBySlug: async (slug) => {
+    try {
+      if (!slug) {
+        throw new Error("Course slug is required.");
+      }
+
+      const response = await courseRequest.get(
+        `/get-course/${encodeURIComponent(slug)}`
+      );
+
+      return response.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
 
   // POST: Create a course.
   create: async (formData) => {
@@ -102,25 +119,25 @@ export const courseApi = {
 
 
   // PATCH: Update course active/inactive status.
-updateStatus: async (id, isActive) => {
-  try {
-    if (!id) {
-      throw new Error("Course ID is required.");
+  updateStatus: async (id, isActive) => {
+    try {
+      if (!id) {
+        throw new Error("Course ID is required.");
+      }
+
+      const formData = new FormData();
+      formData.append("isActive", String(isActive));
+
+      const response = await courseRequest.patch(
+        `/update-course/${encodeURIComponent(id)}`,
+        formData
+      );
+
+      return response.data;
+    } catch (error) {
+      handleError(error);
     }
-
-    const formData = new FormData();
-    formData.append("isActive", String(isActive));
-
-    const response = await courseRequest.patch(
-      `/update-course/${encodeURIComponent(id)}`,
-      formData
-    );
-
-    return response.data;
-  } catch (error) {
-    handleError(error);
-  }
-},
+  },
 
   // PATCH: Update an existing course.
   update: async (id, formData) => {

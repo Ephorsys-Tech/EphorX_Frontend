@@ -14,6 +14,7 @@ import TermsConditions from '../components/legalPages/TermsConditions'
 import Gallery from '../web/pages/Gallery'
 import WebinarView from '../components/Home/WebinarView'
 import BecomeCoordinatorDetails from '../components/Home/BecomeCoordinatorDetails'
+import ReferralBanner from '../components/Home/ReferralBanner'
 const PublicRoutes = (
   <Route path='/' element={<MainLayout />}>
     <Route index element={<HomePage />} />
@@ -27,10 +28,12 @@ const PublicRoutes = (
     <Route path="/webinar/:id" element={<WebinarView />} />
 
     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-<Route path="/terms" element={<TermsConditions />} />
+    <Route path="/terms" element={<TermsConditions />} />
 
-    <Route  path="/course-details/:id" element={<CourseDetails />} />
-    <Route path='/become-coordinator' element={<BecomeCoordinatorDetails/>}/>
+    <Route path="/course-details/:slug" element={<CourseDetails />} />
+    <Route path='/become-coordinator' element={<BecomeCoordinatorDetails />} />
+
+    <Route path='/referral-banner' element={<ReferralBanner/>}/>
     <Route path='*' element={<NotFound />} />
   </Route>
 )

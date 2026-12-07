@@ -44,7 +44,7 @@
                     display: grid;
                     grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr) minmax(0, 1fr);
                     align-items: center;
-                    gap: 0;
+                    gap: 100px;
                     padding: 30px 4%;
                     pointer-events: none;
                 }
@@ -207,7 +207,7 @@
                 .aura-hint {
                     position: absolute;
                     bottom: 3%;
-                    right: 9%;
+                    right: 16%;
                     z-index: 4;
                     color: #bfdbfe;
                     font-size: 10px;
@@ -347,4 +347,5 @@
 .aura-column .aura-feature p {
     font-size: 7px;
 }
+
                 }

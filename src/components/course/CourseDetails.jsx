@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -12,6 +11,8 @@ import {
   Layers3,
   MonitorPlay,
 } from "lucide-react";
+
+import InternSection from "../Home/InternSection.jsx"
 
 import Modal from "../../ui/Modal";
 import CourseEnrollModal from "../modal/CourseEnrollModal";
@@ -71,7 +72,7 @@ function Detail({ icon: Icon, label, value }) {
 }
 
 export default function CourseDetails() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
 
   const [course, setCourse] = useState(null);
@@ -83,68 +84,68 @@ export default function CourseDetails() {
   const [selectedEnrollment, setSelectedEnrollment] =
     useState(null);
 
-  // Fetch course details using URL ID
-  useEffect(() => {
-    let isMounted = true;
+ // Fetch course details using URL slug
+useEffect(() => {
+  let isMounted = true;
 
-    const fetchCourseDetails = async () => {
-      try {
-        setLoading(true);
-        setCourse(null);
+  const fetchCourseDetails = async () => {
+    try {
+      setLoading(true);
+      setCourse(null);
 
-        if (!id) {
-          throw new Error("Course ID is missing.");
-        }
+      if (!slug) {
+        throw new Error("Course slug is missing.");
+      }
 
-        const response = await courseApi.getById(id);
+      const response = await courseApi.getBySlug(slug);
 
-        // Support common API response structures
-        const selectedCourse =
-          response?.data?.course ||
-          response?.data ||
-          response?.course ||
-          response;
+      const selectedCourse =
+        response?.data?.course ||
+        response?.data ||
+        response?.course ||
+        response;
 
-        if (!selectedCourse || typeof selectedCourse !== "object") {
-          throw new Error("Course not found.");
-        }
-        // Do not display inactive courses on the public website
-        if (selectedCourse.isActive !== true) {
-          if (isMounted) {
-            setCourse(null);
-          }
-          return;
-        }
-        if (isMounted) {
-          setCourse({
-            ...selectedCourse,
+      if (!selectedCourse || typeof selectedCourse !== "object") {
+        throw new Error("Course not found.");
+      }
 
-            category: selectedCourse.categoryId?.name || "Other",
-            image: selectedCourse.imageUrl,
-            syllabus: selectedCourse.syllabusUrl,
-            price: selectedCourse.discountPrice,
-            oldPrice: selectedCourse.Originalprice,
-          });
-        }
-      } catch (error) {
-        console.error("Failed to fetch course details:", error);
-
+      if (selectedCourse.isActive !== true) {
         if (isMounted) {
           setCourse(null);
         }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+        return;
       }
-    };
 
-    fetchCourseDetails();
+      if (isMounted) {
+        setCourse({
+          ...selectedCourse,
+          category: selectedCourse.categoryId?.name || "Other",
+          image: selectedCourse.imageUrl,
+          syllabus: selectedCourse.syllabusUrl,
+          price: selectedCourse.discountPrice,
+          oldPrice: selectedCourse.Originalprice,
+        });
+      }
+    } catch (error) {
+      console.error("Failed to fetch course details:", error);
 
-    return () => {
-      isMounted = false;
-    };
-  }, [id]);
+      if (isMounted) {
+        setCourse(null);
+      }
+    } finally {
+      if (isMounted) {
+        setLoading(false);
+      }
+    }
+  };
+
+  fetchCourseDetails();
+
+  return () => {
+    isMounted = false;
+  };
+}, [slug]);
+
 
   const handleEnrollment = (enrollmentData) => {
     console.log("Course enrollment details:", enrollmentData);
@@ -189,7 +190,7 @@ export default function CourseDetails() {
   // Course not found
   if (!course) {
     return (
-      <main className="min-h-screen bg-slate-50 pb-16 pt-8 sm:pt-10">
+      <main className="min-h-screen bg-slate-50 pb-16 pt-15 sm:pt-15 md:pt-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <Link to="/Courses" className={backLink}>
             <ArrowLeft size={16} />
@@ -225,7 +226,7 @@ export default function CourseDetails() {
   }
 
   return (
-    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-12 sm:pt-12 md:pt-16">
+    <main className="relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white  pt-12 sm:pt-12 md:pt-16">
       {/* Background design */}
       <div
         aria-hidden="true"
@@ -408,13 +409,15 @@ export default function CourseDetails() {
           </aside>
         </motion.div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 text-center mb-10">
           <Link to="/Courses" className={backLink}>
             Explore more courses
             <ArrowRight size={15} />
           </Link>
         </div>
       </div>
+
+      <InternSection/>
 
       {/* Enrollment modal */}
       <Modal
