@@ -235,7 +235,7 @@ const ReferralBanner = () => {
 
         {/* RIGHT IMAGE SECTION */}
         <div className="relative -bottom-6 lg:right-11 flex min-h-57.5 items-end justify-center overflow-hidden sm:min-h-67.5 lg:min-h-90 xl:min-h-92.5">
-        {/* <div className="relative -bottom-6 lg:-bottom-10 lg:right-10 flex min-h-57.5 items-end justify-center overflow-hidden sm:min-h-67.5 lg:min-h-90 xl:min-h-92.5"></div> */}
+          {/* <div className="relative -bottom-6 lg:-bottom-10 lg:right-10 flex min-h-57.5 items-end justify-center overflow-hidden sm:min-h-67.5 lg:min-h-90 xl:min-h-92.5"></div> */}
           {/* DOTTED CIRCLE BEHIND IMAGE */}
           <svg
             className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-57.5 w-75 -translate-x-1/2 -translate-y-1/2 sm:h-70 sm:w-95 lg:left-[59%] lg:h-80 lg:w-110"

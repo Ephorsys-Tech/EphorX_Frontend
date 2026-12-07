@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { X, Plus, LoaderCircle } from "lucide-react";
+import { X, Plus } from "lucide-react";
 import { createCourseEnrollment } from "../../api/courseEnrollApi.js";
 import Button from "../../../common/components/Button.jsx";
 
@@ -32,10 +31,17 @@ const AddCourseEnrollment = ({
             ...previous,
             [name]: value,
         }));
+
+        // Clear old messages when the user edits the form
+        setError("");
+        setSuccess("");
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (loading) return;
+
         setLoading(true);
         setError("");
         setSuccess("");
@@ -46,25 +52,44 @@ const AddCourseEnrollment = ({
                 email: formData.email.trim().toLowerCase(),
             });
 
-            if (response?.alreadyEnrolled) {
+            console.log("ENROLLMENT API RESPONSE:", response);
+
+            const message = response?.message?.toLowerCase() || "";
+
+            if (
+                response?.alreadyEnrolled === true ||
+                message.includes("already enrolled") ||
+                response?.success === false
+            ) {
                 setError(
-                    response.message || "This participant is already enrolled in this course."
+                    response?.message || "You are already enrolled in this course."
                 );
+                setSuccess("");
                 return;
             }
 
-            setSuccess("Course participant added successfully.");
+            setSuccess("Course enrollment submitted successfully.");
 
-            await onCreated?.();
+            onCreated?.();
             onClose?.();
 
         } catch (err) {
             console.error("Add course enrollment failed:", err);
 
-            setError(
-                err.response?.data?.message ||
-                "Unable to add course participant. Please try again."
-            );
+            const errorMessage =
+                err.response?.data?.message || "";
+
+            if (
+                errorMessage.toLowerCase().includes("already enrolled") ||
+                errorMessage.toLowerCase().includes("duplicate")
+            ) {
+                setError("You are already enrolled in this course.");
+            } else {
+                setError(
+                    errorMessage ||
+                    "Unable to add course participant. Please try again."
+                );
+            }
         } finally {
             setLoading(false);
         }
@@ -195,14 +220,23 @@ const AddCourseEnrollment = ({
                         />
                     </div>
 
+                    {/* Duplicate / Error Message */}
                     {error && (
-                        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                        <div
+                            role="alert"
+                            className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600"
+                        >
+                            <X size={18} />
                             {error}
                         </div>
                     )}
 
+                    {/* Success Message */}
                     {success && (
-                        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                        <div
+                            role="status"
+                            className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700"
+                        >
                             {success}
                         </div>
                     )}
@@ -224,7 +258,6 @@ const AddCourseEnrollment = ({
                             disabled={loading}
                             icon={Plus}
                         />
-
                     </div>
                 </form>
             </div>

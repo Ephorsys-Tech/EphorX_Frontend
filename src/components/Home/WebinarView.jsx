@@ -234,14 +234,14 @@ export default function WebinarView () {
 
   return (
     <>
-      <section className='relative isolate overflow-hidden bg-gradient-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-8 sm:pt-10'>
+      <section className='relative isolate overflow-hidden bg-linear-to-b from-sky-50 via-blue-50/40 to-white pb-20 pt-8 sm:pt-18'>
         {/* Background design */}
         <div
           aria-hidden='true'
           className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'
         >
-          <div className='absolute -top-10 left-[16%] h-[40%] w-24 -skew-x-[28deg] bg-gradient-to-b from-white/70 to-white/0' />
-          <div className='absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/70 bg-gradient-to-br from-blue-200/50 to-sky-100/10' />
+          <div className='absolute -top-10 left-[16%] h-[40%] w-24 -skew-x-[28deg] bg-linear-to-b from-white/70 to-white/0' />
+          <div className='absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/70 bg-linear-to-br from-blue-200/50 to-sky-100/10' />
           <div className='absolute left-[4%] top-40 h-12 w-12 rounded-full bg-blue-200/40' />
         </div>
 
