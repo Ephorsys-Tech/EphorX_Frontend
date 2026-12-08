@@ -622,7 +622,7 @@ const Webinar = () => {
                                   onClick={() => setOpenActionId(null)}
                                 />
 
-                                <div className="absolute right-0 z-20 mt-1 w-36 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
+                                <div className="absolute right-7 -top-12 z-20 mt-1 w-30 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -645,7 +645,7 @@ const Webinar = () => {
                                         `/admin/edit-webinar/${webinar._id}`
                                       );
                                     }}
-                                    className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-gray-700 transition hover:bg-gray-50"
+                                    className="flex w-full items-center gap-3 px-4  text-sm text-gray-700 transition hover:bg-gray-50"
                                   >
                                     <Pencil size={16} />
                                     Edit

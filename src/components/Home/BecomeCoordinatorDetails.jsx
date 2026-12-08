@@ -98,18 +98,13 @@ export default function BecomeCoordinator() {
     } catch (err) {
       console.error("Ambassador submission error:", err);
 
-      const errorMessage = Array.isArray(err.details)
-        ? err.details
-          .map((item) => item.message || item.msg || String(item))
-          .join(", ")
-        : "";
-
       setError(
-        errorMessage ||
+        err.response?.data?.message ||
         err.message ||
         "Unable to submit application. Please try again."
       );
-    } finally {
+    }
+    finally {
       setLoading(false);
     }
   };
@@ -394,8 +389,8 @@ export default function BecomeCoordinator() {
           </section>
         </div>
       </div>
-      <CollegeTieUp/>
-      <InternSection/>
+      <CollegeTieUp />
+      <InternSection />
     </main>
   );
 }
