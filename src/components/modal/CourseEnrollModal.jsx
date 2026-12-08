@@ -39,50 +39,55 @@ const CourseEnrollModal = ({ course, onClose, onSubmit }) => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+ 
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (!course?._id && !course?.courseId) {
-      setError("Course ID is missing. Please try again.");
+  if (!course?._id && !course?.courseId) {
+    setError("Course ID is missing. Please try again.");
+    return;
+  }
+
+  setLoading(true);
+  setError("");
+
+  const formData = {
+    courseId: course.courseId || course._id,
+    fullName: form.name.trim(),
+    email: form.email.trim().toLowerCase(),
+    phoneNumber: form.number.trim(),
+    whatsappNumber: form.wpNumber.trim(),
+    profession: form.profession,
+  };
+
+  console.log("EMAIL ENTERED:", form.email);
+  console.log("EMAIL BEING SENT:", formData.email);
+
+  try {
+    const result = await createCourseEnrollment(formData);
+
+    if (result?.alreadyEnrolled) {
+      setError("This email is already enrolled in this course.");
       return;
     }
 
-    setLoading(true);
-    setError("");
+    await onSubmit?.(result, course);
 
-    const formData = {
-      courseId: course.courseId || course._id,
-      fullName: form.name.trim(),
-      email: form.email.trim().toLowerCase(),
-      phoneNumber: form.number.trim(),
-      whatsappNumber: form.wpNumber.trim(),
-      profession: form.profession,
-    };
+    alert("Course enrollment saved successfully!");
 
-    try {
-      const result = await createCourseEnrollment(formData);
+    setForm(initialForm);
+    onClose?.();
 
-      if (result?.alreadyEnrolled) {
-        setError("This email is already enrolled in this course.");
-        return;
-      }
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      "Unable to save enrollment. Please try again."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
-      // Optional parent callback
-      await onSubmit?.(result, course);
-
-      alert("Course enrollment saved successfully!");
-
-      setForm(initialForm);
-      onClose?.();
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Unable to save enrollment. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="-mt-6 w-full p-3 sm:p-4">
